@@ -21,8 +21,8 @@
   },
   "icon": "icons/org.nextks.weather.png",
   "release": {
-    "version": "0.2.2",
-    "tag": "v0.2.2",
+    "version": "0.2.4",
+    "tag": "v0.2.4",
     "manifestFile": "releases/org.nextks.weather.flatpak-release.json",
     "signatureFile": "releases/org.nextks.weather.flatpak-release.json.sig"
   }
