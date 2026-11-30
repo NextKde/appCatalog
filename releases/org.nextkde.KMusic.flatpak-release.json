@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "appId": "org.nextkde.KMusic",
+  "version": "0.1.0",
+  "revision": "1ea72c07bec2fcce74aef2f59e5038653802b3e6",
+  "bundles": {
+    "x86_64": {
+      "asset": "org.nextkde.KMusic-0.1.0-x86_64.flatpak",
+      "ref": "app/org.nextkde.KMusic/x86_64/stable",
+      "commit": "a5f041ac9120dd0eb611b50590dd0226459e059a40b210e033d0d07e70d32e22",
+      "sha256": "7b20fc8a87061ad6bf9bb8989bc858c40ee9b13bdaae50a0b2236c4b1e1b2b4c",
+      "size": 28093640,
+      "metadata": "W0FwcGxpY2F0aW9uXQpuYW1lPW9yZy5uZXh0a2RlLktNdXNpYwpydW50aW1lPW9yZy5rZGUuUGxhdGZvcm0veDg2XzY0LzYuMTEKc2RrPW9yZy5rZGUuU2RrL3g4Nl82NC82LjExCmNvbW1hbmQ9a211c2ljCgpbQ29udGV4dF0Kc2hhcmVkPW5ldHdvcms7aXBjOwpzb2NrZXRzPXgxMTt3YXlsYW5kO3B1bHNlYXVkaW87ZmFsbGJhY2steDExOwpkZXZpY2VzPWRyaTsKZmlsZXN5c3RlbXM9eGRnLW11c2ljOnJvO3hkZy1jb25maWcva2RlZ2xvYmFsczpybzsKCltTZXNzaW9uIEJ1cyBQb2xpY3ldCmNvbS5jYW5vbmljYWwuQXBwTWVudS5SZWdpc3RyYXI9dGFsawpvcmcua2RlLmtjb25maWcubm90aWZ5PXRhbGsKb3JnLmtkZS5LR2xvYmFsU2V0dGluZ3M9dGFsawpvcmcuZnJlZWRlc2t0b3Auc2VjcmV0cz10YWxrCm9yZy5tcHJpcy5NZWRpYVBsYXllcjIua211c2ljPW93bgoKW0Vudmlyb25tZW50XQpRVF9RUEFfUExBVEZPUk1USEVNRT14ZGdkZXNrdG9wcG9ydGFsCgpbRXh0ZW5zaW9uIG9yZy5uZXh0a2RlLktNdXNpYy5EZWJ1Z10KZGlyZWN0b3J5PWxpYi9kZWJ1ZwphdXRvZGVsZXRlPXRydWUKbm8tYXV0b2Rvd25sb2FkPXRydWUKCltCdWlsZF0KYnVpbHQtZXh0ZW5zaW9ucz1vcmcubmV4dGtkZS5LTXVzaWMuRGVidWc7",
+      "metadataSha256": "537f03f74b9a0e304feabe44b61d9fa78cb40204cb4c6c29dc0f7f6b991ab5cc",
+      "installedSize": 116094950,
+      "runtime": {
+        "ref": "runtime/org.kde.Platform/x86_64/6.11"
+      },
+      "requiredExtensions": []
+    }
+  }
+}
