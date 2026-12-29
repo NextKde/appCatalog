@@ -2,10 +2,9 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Português (Brasil)](README.pt-BR.md)
 
-The submission repository for NextKde Settings → **Applications and services**.
-Applications live in their developers' **GitHub Releases**. This repository publishes a signed list of approved application identities and release locations; it does not host installers or execute submission scripts.
+**[Submit a desktop or Dock widget](widgets/README.md)** · [Submit a Flatpak app](#submit-an-application) · [Publish both catalogs](MAINTAINING.md)
 
-The client integration is merged into NextKde `main`. A repository entry alone does not mean an application is available in an existing NextKde release: the client must support signed catalogs, and the application must publish a compatible package. Catalog releases and client releases are separate. The implementation and VM/CI validation are recorded in [NextKde PR #340](https://github.com/NextKde/NextKde/pull/340); [catalog-1](https://github.com/NextKde/appCatalog/releases/tag/catalog-1) is the first signed directory.
+Publish the package in your own GitHub Release. Open a pull request here with the reviewed version and its original manifest. Settings discovers the package after maintainers publish the signed catalogs.
 
 ## Submit an application
 
@@ -29,7 +28,7 @@ The client integration is merged into NextKde `main`. A repository entry alone d
 }
 ```
 
-`repository` is a GitHub `owner/repository`, not a URL. Use the canonical repository name; repository renames require catalog review. `appId` and `key` are stable identities, never translated. Flatpak is the only implemented package adapter. Future formats require a client adapter; catalogs cannot supply install commands.
+`repository` is a GitHub `owner/repository`, not a URL. Use the canonical repository name; repository renames require catalog review. `appId` and `key` are stable identities, never translated. Use `apps/` for Flatpaks and `widgets/` for QML widgets. Catalogs cannot supply install commands.
 
 Every new application version requires a catalog PR selecting the approved Release and its exact manifest. Normal clients compare this directory with local versions without scanning application repositories. To delist, remove the entry or set `status` to `withdrawn`; use `revoked` to stop trusting it. These block later installs/updates without deleting installed apps or user data.
 
@@ -43,7 +42,7 @@ See [Maintainer publication](MAINTAINING.md) for secrets, expiry, sequence numbe
 
 ## Third-party sources
 
-Use the same catalog format in your own GitHub repository, with your own signing key and a unique `sourceId`. The client requires `catalog.json` and `catalog.json.sig` in a stable GitHub Release. Follow [Maintainer publication](MAINTAINING.md), including changing the workflow's source ID and pinned public key.
+Use the same catalog format in your own GitHub repository, with your own signing key and a unique `sourceId`. The client requires `catalog.json` and `catalog.json.sig` for apps and `widgets.json` and `widgets.json.sig` for widgets in a stable GitHub Release. Follow [Maintainer publication](MAINTAINING.md), including changing the workflow's source ID and pinned public key.
 
 Users add the source in Settings → Applications and services → Manage application sources, supplying its ID, GitHub `owner/repository`, binary `.gpg` public-key file and full fingerprint, then explicitly accepting trust. Obtain the fingerprint through an independently trusted channel. The source ID must match the signed document. Sources cannot silently replace each other's app IDs. Removing a source keeps installed app management and rollback-protection history.
 
