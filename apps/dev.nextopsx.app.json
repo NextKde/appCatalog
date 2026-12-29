@@ -1,0 +1,24 @@
+{
+  "key": "nextopsx",
+  "appId": "dev.nextopsx.app",
+  "format": "flatpak",
+  "name": {
+    "en": "NextOpsX",
+    "zh-CN": "NextOpsX",
+    "pt-BR": "NextOpsX"
+  },
+  "description": {
+    "en": "Desktop operations workbench for SSH, SFTP, databases and AI assistance",
+    "zh-CN": "面向运维的桌面工作台：SSH、SFTP、数据库与智能运维",
+    "pt-BR": "Bancada de operações para SSH, SFTP, bancos de dados e assistência com IA"
+  },
+  "repository": "chenph-dev/NextOpsX",
+  "manifest": "flatpak-release.json",
+  "status": "active",
+  "icon": "icons/dev.nextopsx.app.png",
+  "release": {
+    "version": "0.2.6",
+    "tag": "v0.2.6",
+    "manifestFile": "releases/dev.nextopsx.app.flatpak-release.json"
+  }
+}
