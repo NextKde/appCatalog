@@ -12,7 +12,7 @@
     "zh-CN": "面向运维的桌面工作台：SSH、SFTP、数据库与智能运维",
     "pt-BR": "Bancada de operações para SSH, SFTP, bancos de dados e assistência com IA"
   },
-  "repository": "chenph-dev/NextOpsX",
+  "repository": "SuceV587/NextOpsX",
   "manifest": "flatpak-release.json",
   "status": "active",
   "icon": "icons/dev.nextopsx.app.png",

@@ -8,11 +8,11 @@
       "asset": "NextOpsX-0.2.6-linux-aarch64.flatpak",
       "ref": "app/dev.nextopsx.app/aarch64/stable",
       "commit": "0c549ffea700254b4e9344c26e30d5c99d65bc61bbb648ea9836af291a17f801",
-      "sha256": "899f9b5c2f0859340f9f3187f4562fb1aae148f5d173de0e3bc692faeda22ec3",
-      "size": 13790968,
+      "sha256": "bf7baf2f0803529ea8166d6bdd51c50440582965494fdc3236fed1a35cbadbca",
+      "size": 13790896,
       "metadata": "W0FwcGxpY2F0aW9uXQpuYW1lPWRldi5uZXh0b3BzeC5hcHAKcnVudGltZT1vcmcuZ25vbWUuUGxhdGZvcm0vYWFyY2g2NC81MQpzZGs9b3JnLmdub21lLlNkay9hYXJjaDY0LzUxCmNvbW1hbmQ9bmV4dG9wc3gKCltDb250ZXh0XQpzaGFyZWQ9bmV0d29yaztpcGM7CnNvY2tldHM9eDExO3dheWxhbmQ7ZmFsbGJhY2steDExOwpkZXZpY2VzPWRyaTsKCltTZXNzaW9uIEJ1cyBQb2xpY3ldCm9yZy5rZGUuU3RhdHVzTm90aWZpZXJXYXRjaGVyPXRhbGsKb3JnLmZyZWVkZXNrdG9wLnNlY3JldHM9dGFsawoKW0V4dGVuc2lvbiBkZXYubmV4dG9wc3guYXBwLkRlYnVnXQpkaXJlY3Rvcnk9bGliL2RlYnVnCmF1dG9kZWxldGU9dHJ1ZQpuby1hdXRvZG93bmxvYWQ9dHJ1ZQoKW0J1aWxkXQpidWlsdC1leHRlbnNpb25zPWRldi5uZXh0b3BzeC5hcHAuRGVidWc7",
       "metadataSha256": "d0203ea6ebfdee2e9fe73705f8829b3d2be00df9896ea0300ae63147c738e535",
-      "installedSize": 59872768,
+      "installedSize": 59808511,
       "runtime": {
         "ref": "runtime/org.gnome.Platform/aarch64/51"
       },
@@ -22,11 +22,11 @@
       "asset": "NextOpsX-0.2.6-linux-x86_64.flatpak",
       "ref": "app/dev.nextopsx.app/x86_64/stable",
       "commit": "5c43539b6eb9b80bc7fb471d2ed71c5771159ebbc10eb5198a16800a2887e5aa",
-      "sha256": "09edad6d138e7bcd360d44f76b2347221c4f4c603bc2f5551513b2ab58530f69",
-      "size": 16012552,
+      "sha256": "702dec472a27f909e0fea40d6481315e47d6311dd25adff8cf06965bb5b21a53",
+      "size": 16012488,
       "metadata": "W0FwcGxpY2F0aW9uXQpuYW1lPWRldi5uZXh0b3BzeC5hcHAKcnVudGltZT1vcmcuZ25vbWUuUGxhdGZvcm0veDg2XzY0LzUxCnNkaz1vcmcuZ25vbWUuU2RrL3g4Nl82NC81MQpjb21tYW5kPW5leHRvcHN4CgpbQ29udGV4dF0Kc2hhcmVkPW5ldHdvcms7aXBjOwpzb2NrZXRzPXgxMTt3YXlsYW5kO2ZhbGxiYWNrLXgxMTsKZGV2aWNlcz1kcmk7CgpbU2Vzc2lvbiBCdXMgUG9saWN5XQpvcmcua2RlLlN0YXR1c05vdGlmaWVyV2F0Y2hlcj10YWxrCm9yZy5mcmVlZGVza3RvcC5zZWNyZXRzPXRhbGsKCltFeHRlbnNpb24gZGV2Lm5leHRvcHN4LmFwcC5EZWJ1Z10KZGlyZWN0b3J5PWxpYi9kZWJ1ZwphdXRvZGVsZXRlPXRydWUKbm8tYXV0b2Rvd25sb2FkPXRydWUKCltCdWlsZF0KYnVpbHQtZXh0ZW5zaW9ucz1kZXYubmV4dG9wc3guYXBwLkRlYnVnOw==",
       "metadataSha256": "447c3df3083f0ea15500ef8a92e960d8775ed7ba1cd8abc56eff09a2807db624",
-      "installedSize": 64377344,
+      "installedSize": 64313069,
       "runtime": {
         "ref": "runtime/org.gnome.Platform/x86_64/51"
       },
