@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       sequence:
-        description: Increasing catalog sequence (never reuse)
+        description: Increasing sequence for both catalogs (never reuse)
         required: true
 permissions:
   contents: write
@@ -43,10 +43,12 @@ jobs:
           test -n "$CATALOG_SIGNING_PRIVATE_KEY"
           printf '%s' "$CATALOG_SIGNING_PRIVATE_KEY" | gpg --batch --import
           fingerprint=$(cat catalog-fingerprint.txt)
-          printf '%s' "$CATALOG_SIGNING_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --local-user "$fingerprint" --digest-algo SHA256 --armor --detach-sign --output dist/catalog.json.sig dist/catalog.json
-          gpgv --keyring "$PWD/catalog-public.gpg" dist/catalog.json.sig dist/catalog.json
+          for index in dist/catalog.json dist/widgets.json; do
+            printf '%s' "$CATALOG_SIGNING_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --local-user "$fingerprint" --digest-algo SHA256 --armor --detach-sign --output "$index.sig" "$index"
+            gpgv --keyring "$PWD/catalog-public.gpg" "$index.sig" "$index"
+          done
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           SEQUENCE: ${{ inputs.sequence }}
-        run: gh release create "catalog-$SEQUENCE" dist/catalog.json dist/catalog.json.sig --target "$GITHUB_SHA" --latest --title "Application catalog $SEQUENCE" --notes "Signed NextKde application directory."
+        run: gh release create "catalog-$SEQUENCE" dist/catalog.json dist/catalog.json.sig dist/widgets.json dist/widgets.json.sig --target "$GITHUB_SHA" --latest --title "Applications and widgets $SEQUENCE" --notes "Signed NextKDE application and widget catalogs."

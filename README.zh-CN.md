@@ -2,11 +2,9 @@
 
 [English](README.md) · **简体中文** · [Português (Brasil)](README.pt-BR.md)
 
-NextKde「应用与服务」的应用投稿目录。[首份签名目录 catalog-1](https://github.com/NextKde/appCatalog/releases/tag/catalog-1)已发布；客户端接入已合并至主仓库 `main`，实现与虚拟机/CI 验收见 [NextKde PR #340](https://github.com/NextKde/NextKde/pull/340)。现有已发行客户端不一定支持该目录，目录条目也不代表应用已发布可安装包。
+**[投稿桌面或 Dock 插件](widgets/README.zh-CN.md)** · [投稿 Flatpak 应用](#开发者如何上架) · [维护者发布指南](MAINTAINING.zh-CN.md)
 
-应用安装包保存在开发者自己的 **GitHub Releases**。本仓库维护应用身份、介绍、批准版本、发行清单和图标，不托管或执行第三方安装脚本。
-
-投稿者请同时阅读 [Qt runtime 与打包指南](docs/QtRuntime.zh-CN.md)、[多语言约定](docs/Localization.zh-CN.md)和[发行协议](RELEASE-CONTRACT.zh-CN.md)。客户端架构见 [NextKde 主仓库](https://github.com/NextKde/NextKde/blob/main/docs/app-store/SignedCatalog.zh-CN.md)。
+在自己的 GitHub Release 发布安装包，向本仓库提交版本条目和原始发行清单。维护者审核并发布签名目录后，用户即可在设置中刷新目录。
 
 ## 开发者如何上架
 
@@ -30,7 +28,7 @@ NextKde「应用与服务」的应用投稿目录。[首份签名目录 catalog-
 }
 ```
 
-`repository` 必须是 GitHub 的 `owner/repository`。当前只安装 Flatpak；其他包格式需要客户端对应后端，不能通过目录绕过。
+`repository` 必须是 GitHub 的 `owner/repository`。Flatpak 应用放在 `apps/`，QML 插件放在 `widgets/`。详见[Qt 打包指南](docs/QtRuntime.zh-CN.md)、[多语言约定](docs/Localization.zh-CN.md)和[发行协议](RELEASE-CONTRACT.zh-CN.md)。
 
 可选 `publisher` 包含 `fingerprint`（完整主密钥指纹）及 `publicKey`（二进制公钥的 Base64）。一旦配置，客户端严格要求 `.sig` 和包内 commit 签名，不会因签名缺失或失败退回无签名模式。目录签名覆盖原始清单中的安装包摘要，上游同时替换包和清单也不能改变已批准的摘要；信任依赖目录维护者审核与签名密钥。
 
@@ -45,7 +43,7 @@ PR 工作流只检查数据结构，不下载或运行投稿者的程序，不�
 1. 审核并合并投稿。在 GitHub 设置 `catalog-release` environment，由维护者配置审批人员。
 2. environment secret `CATALOG_SIGNING_PRIVATE_KEY` 保存 ASCII armored 签名私钥；需要口令时配置 `CATALOG_SIGNING_PASSPHRASE`。
 3. 手动运行 Publish catalog，填写高于历史所有发布的整数序号。默认有效期 30 天，过期前重新发布。
-4. 工作流生成 `catalog.json`，对其原始字节签名，创建正式 GitHub Release，附件为 `catalog.json` 和 `catalog.json.sig`。
+4. 工作流分别签名并验签，向同一正式 Release 上传两份目录和两份签名。
 
 发布必须使用信任根对应的私钥。仓库中的 `catalog-public.gpg` 及 `catalog-fingerprint.txt` 是当前客户端 bootstrap 信任根的公开信息；私钥不在仓库中。当前沿用核心已内置的发布公钥作为启动信任根，不自动生成或偷偷替换密钥。若改用独立目录密钥，首次客户端发行前必须同步 pin 新公钥。
 
@@ -58,6 +56,7 @@ python3 build_catalog.py --check
 python3 build_catalog.py --sequence 1
 # 用真实维护者密钥签原始文件，签完不得重新格式化 JSON。
 gpg --batch --armor --detach-sign --output dist/catalog.json.sig dist/catalog.json
+gpg --batch --armor --detach-sign --output dist/widgets.json.sig dist/widgets.json
 ```
 
 ## 第三方目录
