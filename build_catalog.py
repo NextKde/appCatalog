@@ -10,6 +10,8 @@ import hashlib
 import struct
 import subprocess
 
+import native_bundle
+
 ROOT = Path(__file__).resolve().parent
 
 def validate_locales(value, maximum):
@@ -87,15 +89,18 @@ def release_data(app):
         raise ValueError("Invalid approved version/tag")
     data = local_file(release.get("manifestFile"), "releases", 256 * 1024)
     manifest = json.loads(data)
-    if manifest.get("schemaVersion") != 2 or manifest.get("appId") != app["appId"] or manifest.get("version") != version:
+    if (not isinstance(manifest, dict) or manifest.get("schemaVersion") != 2
+            or manifest.get("appId") != app["appId"] or manifest.get("version") != version):
         raise ValueError("Manifest must match the approved application/version")
-    if app['format'] == 'qml-widget':
-        validate_widget_manifest(manifest)
-    else:
-        validate_flatpak_manifest(manifest, app)
     signature = local_file(release["signatureFile"], "releases", 65536) if release.get("signatureFile") else b""
     if app.get("publisher") and not signature:
         raise ValueError("Pinned developer key requires its manifest signature")
+    if app["format"] == "native-bundle":
+        native_bundle.validate_manifest(data, manifest, app, signature)
+    elif app["format"] == "qml-widget":
+        validate_widget_manifest(manifest)
+    else:
+        validate_flatpak_manifest(manifest, app)
     return {"version": version, "tag": release["tag"], "manifest": base64.b64encode(data).decode(), "signature": base64.b64encode(signature).decode()}
 
 def icon_data(app):
@@ -109,7 +114,7 @@ def icon_data(app):
         raise ValueError("Use a PNG icon no larger than 1024 x 1024 and 512 KiB")
     return {"sha256": hashlib.sha256(data).hexdigest(), "size": len(data)}
 
-def load_entries(directory, expected_format):
+def load_entries(directory, allowed_formats):
     apps, ids, keys = [], set(), set()
     for path in sorted((ROOT / directory).glob("*.json")):
         raw = local_file(f"{directory}/{path.name}", directory, 128 * 1024)
@@ -124,9 +129,9 @@ def load_entries(directory, expected_format):
         repo = app["repository"]
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+", repo) or ".." in repo or len(repo) > 200:
             raise ValueError("Use a GitHub owner/repository, not a URL")
-        if app["format"] != expected_format:
-            raise ValueError(f"{directory}/{path.name} requires format {expected_format}")
-        if expected_format == "qml-widget":
+        if app["format"] not in allowed_formats:
+            raise ValueError(f"{directory}/{path.name} requires format {allowed_formats}")
+        if app["format"] == "qml-widget":
             if len(app_id) > 192 or any(len(part) > 63 or part.endswith('-') or '_' in part for part in app_id.split('.')):
                 raise ValueError(f"Invalid widget package ID: {app_id}")
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,180}\.json", app["manifest"]):
@@ -149,6 +154,8 @@ def load_entries(directory, expected_format):
             raise ValueError(f"Catalogs cannot supply commands: {forbidden}")
         if "release" not in app:
             raise ValueError("Specify an approved release or explicit null for unavailable packages")
+        if app["format"] == "native-bundle":
+            native_bundle.validate_entry(app)
         release_data(app)
         icon_data(app)
         ids.add(app_id); keys.add(key); apps.append(app)
@@ -157,16 +164,18 @@ def load_entries(directory, expected_format):
     return apps
 
 def load_apps():
-    return load_entries("apps", "flatpak")
+    return load_entries("apps", ("flatpak", "native-bundle"))
 
 
 def load_widgets():
-    return load_entries("widgets", "qml-widget")
+    return load_entries("widgets", ("qml-widget",))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--check-native-assets", type=Path,
+                        help="Directory of the downloaded native archives to verify in --check mode")
     parser.add_argument("--source-id", default="nextkde")
     parser.add_argument("--sequence", type=int)
     parser.add_argument("--valid-days", type=int, default=30)
@@ -175,6 +184,15 @@ def main():
     parser.add_argument("--revision", help="Full catalog Git commit containing the reviewed icons")
     args = parser.parse_args()
     catalogs = {"apps": load_apps(), "widgets": load_widgets()}
+    if args.check_native_assets:
+        if not args.check:
+            parser.error("--check-native-assets requires --check")
+        selected = [a for a in catalogs["apps"] if a["format"] == "native-bundle" and a["release"]]
+        if not selected:
+            parser.error("No approved native assets to check")
+        for app in selected:
+            data = base64.b64decode(release_data(app)["manifest"])
+            native_bundle.verify_assets(args.check_native_assets, json.loads(data), app.get("publisher"))
     if args.check:
         # Validate the fully encoded size without requiring a checkout or writing files.
         if args.sequence is None:
