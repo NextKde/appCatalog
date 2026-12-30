@@ -1,0 +1,213 @@
+name: Verify fixed public Mail and Notes Flatpak upgrades
+on:
+  push:
+    branches: [qa/verify-mail-014-notes-017-upgrades]
+permissions: {}
+jobs:
+  verify:
+    if: github.repository == 'NextKde/appCatalog' && github.ref == 'refs/heads/qa/verify-mail-014-notes-017-upgrades'
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x86_64, aarch64]
+    runs-on: ${{ matrix.arch == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 20
+    steps:
+      - name: Prepare a disposable native runner without checkout or credentials
+        shell: bash
+        run: |
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          sudo apt-get -o Acquire::Retries=2 update
+          sudo apt-get install -y --no-install-recommends flatpak python3-gi gir1.2-flatpak-1.0 dbus-x11 xvfb xauth gpgv xdotool
+          flatpak --version
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user --assumeyes --noninteractive flathub org.kde.Platform//6.11
+      - name: Verify old and new bytes, update in place and uninstall keeping data
+        shell: bash
+        env:
+          RUNNER_TYPE: ${{ runner.environment }}
+        run: |
+          test "$RUNNER_TYPE" = github-hosted
+          mkdir -p "$RUNNER_TEMP/public-release-smoke"
+          cd "$RUNNER_TEMP/public-release-smoke"
+          cat > smoke.py <<'PY'
+          # Independent preflight for already reviewed public releases. No PR input.
+          import base64, hashlib, json, os, platform, sqlite3, subprocess, time
+          from pathlib import Path
+
+          import gi
+          gi.require_version("Flatpak", "1.0")
+          from gi.repository import Flatpak, Gio
+
+          def command(*args):
+              return subprocess.check_output(args, text=True, timeout=210).strip()
+
+          def fetch(url, name, digest=None):
+              p = Path(name)
+              assert p.name == name and not p.exists()
+              command("curl", "--proto", "=https", "--proto-redir", "=https", "-fsSL",
+                      "--retry", "2", "--max-time", "165", "-o", name, url)
+              if digest:
+                  with p.open("rb") as f:
+                      assert hashlib.file_digest(f, "sha256").hexdigest() == digest
+              return p
+
+          assert os.environ["RUNNER_TYPE"] == "github-hosted" and os.getuid() != 0
+          arch = Flatpak.get_default_arch()
+          assert arch == platform.machine() and arch in ("x86_64", "aarch64")
+          root = "https://github.com/NextKde/"
+          key = fetch("https://raw.githubusercontent.com/NextKde/appCatalog/9a85cb9931d6792d6f68d00c50d90dfced0f97a3/catalog-public.gpg",
+                      "key.gpg", "b787e745332613288928929d4091038700fe83165aa361f8502ad5d20d8e8429")
+          index = root + "appCatalog/releases/download/catalog-14/catalog.json"
+          catalog = fetch(index, "catalog.json", "4e631845e0745852eb8a3dce6a892436aa316a74244fdab5886ce5357eda9c82")
+          sig = fetch(index + ".sig", "catalog.json.sig")
+          command("gpgv", "--keyring", str(key.resolve()), str(sig), str(catalog))
+          approved = json.loads(catalog.read_bytes())
+          assert approved["sequence"] == 14 and approved["schemaVersion"] == 2
+          old = {e["appId"]: e for e in approved["apps"]}
+
+          def info(field, app):
+              return command("flatpak", "info", "--user", "--show-" + field, app)
+
+          def upgrade_test(project, app, filename, versions):
+              entry = old[app]
+              assert entry["repository"] == "NextKde/" + project and entry["manifest"] == filename
+              assert not entry.get("publisher") and entry["format"] == "flatpak"
+              assert app not in command("flatpak", "list", "--app", "--columns=application").splitlines()
+              profile = Path.home() / ".var/app" / app
+              assert not profile.exists()
+              counter = profile / "data" / "synthetic-state"
+              origin = commit = None
+              target = f"app/{app}/{arch}/stable"
+              runtime = f"org.kde.Platform/{arch}/6.11"
+              for version, manifest_sha, revision in versions:
+                  url = root + project + "/releases/download/v" + version + "/"
+                  raw = fetch(url + filename, version + "-" + filename, manifest_sha).read_bytes()
+                  if not origin and arch == "x86_64":
+                      assert entry["release"]["tag"] == "v" + version
+                      assert raw == base64.b64decode(entry["release"]["manifest"], validate=True)
+                      print("Old x86_64 release matches the catalog-14 signature")
+                  elif not origin:
+                      print("Old aarch64 baseline is the prior public release, not in catalog-14")
+                  plan = json.loads(raw)
+                  assert (plan["schemaVersion"], plan["appId"], plan["version"], plan["revision"]) == (2, app, version, revision)
+                  item = plan["bundles"][arch]
+                  name = f"{app}-{version}-{arch}.flatpak"
+                  assert name == item["asset"] and item["ref"] == target
+                  assert not item["requiredExtensions"] and item["runtime"] == {"ref": "runtime/" + runtime}
+                  assert info("commit", runtime)
+                  bundle = fetch(url + name, name, item["sha256"])
+                  assert bundle.stat().st_size == item["size"]
+                  file = Gio.File.new_for_path(str(bundle.resolve()))
+                  ref = Flatpak.BundleRef.new(file)
+                  assert ref.format_ref() == target and ref.get_commit() == item["commit"]
+                  assert not ref.get_origin() and not ref.get_runtime_repo_url()
+                  meta = bytes(ref.get_metadata().get_data())
+                  assert meta == base64.b64decode(item["metadata"], validate=True)
+                  assert hashlib.sha256(meta).hexdigest() == item["metadataSha256"]
+                  assert ref.get_installed_size() == item["installedSize"]
+                  if origin:
+                      assert info("commit", app) == commit != item["commit"]
+                      assert info("origin", app) == origin
+                  install = Flatpak.Installation.new_user(None)
+                  tr = Flatpak.Transaction.new_for_installation(install, None)
+                  tr.set_no_interaction(True)
+                  tr.set_include_unused_uninstall_ops(False)
+                  tr.add_default_dependency_sources()
+                  tr.set_disable_dependencies(True)
+                  tr.set_disable_related(True)
+                  checks = []
+                  def ready(tx):
+                      ops = tx.get_operations()
+                      if len(ops) != 1:
+                          return False
+                      op = ops[0]
+                      if op.get_operation_type() != Flatpak.TransactionOperationType.INSTALL_BUNDLE:
+                          return False
+                      if op.get_ref() != target or op.get_commit() != item["commit"]:
+                          return False
+                      if (origin and op.get_remote() != origin) or install.get_remote_by_name(op.get_remote(), None).get_url():
+                          return False
+                      if op.get_metadata().get_string("Application", "runtime") != runtime:
+                          return False
+                      checks.append(op.get_commit())
+                      return True
+                  tr.connect("add-new-remote", lambda *args: False)
+                  tr.connect("choose-remote-for-ref", lambda *args: -1)
+                  tr.connect("ready-pre-auth", ready)
+                  tr.connect("ready", ready)
+                  assert tr.add_install_bundle(file, None)
+                  assert tr.run(None) and checks == [item["commit"], item["commit"]]
+                  assert info("commit", app) == item["commit"]
+                  deployed = Path(info("location", app))
+                  assert (deployed / "metadata").read_bytes() == meta
+                  assert (deployed / "files/share/applications" / (app + ".desktop")).is_file()
+                  assert (deployed / "files/lib/qt6/qml/Kos/SurfaceShape/libkos_surface_shape.so").is_file()
+                  if not origin:
+                      origin = info("origin", app)
+                      assert origin
+                      counter.parent.mkdir(parents=True, exist_ok=True)
+                      counter.write_bytes(b"synthetic")
+                  assert origin == info("origin", app) and counter.read_bytes() == b"synthetic"
+                  commit = item["commit"]
+                  print("Verified deployment", arch, app, version, item["sha256"], commit)
+                  launch_offline(app, profile, version)
+              command("flatpak", "--user", "uninstall", "--assumeyes", "--noninteractive", app)
+              assert app not in command("flatpak", "list", "--app", "--columns=application").splitlines()
+              assert counter.read_bytes() == b"synthetic" and info("commit", runtime)
+              if app == "org.nextks.notes":
+                  assert note_count(profile) >= 2
+              print("PASS upgrade and data-preserving removal", app, arch)
+
+          def note_count(profile):
+              db = next(profile.glob("data/**/Library/notes.sqlite3"), None)
+              if not db:
+                  return 0
+              with sqlite3.connect(f"file:{db}?mode=ro", uri=True) as con:
+                  return con.execute("select count(*) from notes where deleted=''").fetchone()[0]
+
+          def launch_offline(app, profile, version):
+              cmd = ["flatpak", "run", "--user", "--unshare=network", "--nofilesystem=home",
+                     "--env=QT_QPA_PLATFORM=xcb", "--env=LIBGL_ALWAYS_SOFTWARE=1",
+                     "--env=QT_QUICK_BACKEND=software", "--env=QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu --disable-dev-shm-usage", app]
+              if app == "org.nextkde.NkMail":
+                  png = f"demo-{version}.png"
+                  subprocess.run(cmd + ["--demo", "--language", "zh_CN", "--review-scenario", "inbox",
+                                       "--screenshot", "/var/data/" + png], timeout=90, check=True)
+                  assert (profile / "data" / png).stat().st_size > 1000
+                  print("Inbox demo captured without accounts", version)
+              else:
+                  before = note_count(profile)
+                  p = subprocess.Popen(cmd)
+                  try:
+                      until = time.monotonic() + 60
+                      while time.monotonic() < until and p.poll() is None:
+                          window = subprocess.run(["xdotool", "search", "--onlyvisible", "--name", "笔记"],
+                                                  capture_output=True, text=True)
+                          if window.returncode == 0 and window.stdout:
+                              command("xdotool", "windowfocus", "--sync", window.stdout.splitlines()[0])
+                              command("xdotool", "key", "--clearmodifiers", "ctrl+n")
+                              time.sleep(2)
+                              if note_count(profile) > before:
+                                  break
+                          time.sleep(0.5)
+                      assert p.poll() is None and note_count(profile) > before
+                      print("Created synthetic note", version, before, note_count(profile))
+                  finally:
+                      if p.poll() is None:
+                          subprocess.run(["flatpak", "kill", app], check=True, timeout=15)
+                          p.wait(timeout=20)
+                      time.sleep(2)
+
+          upgrade_test("NkMail", "org.nextkde.NkMail", "flatpak-release.json", [
+              ["0.1.2","9161a1794f883e1f7d8c5cee0e2ce4c0bf3b2cd1d1b07927bf3fde1eb500fe5d","fbc4f652ffdc1cb73472be458ca23928dd29e619"]
+              if arch == "x86_64" else ["0.1.3","5c176b4fa817a5abee0ab6fc0df298ea69ba9d672500da8b955e4109632cd5d9","da7f724fe1f448d92302f37ae8a794e3d39e1d16"],
+              ["0.1.4","f764a86df2afc0884d24c3f823ffc88ad2436fd34b0809a60ec99f45b2e4970c","ca93667253d54f28999316b0a6e79e75bdc84135"],
+          ])
+          upgrade_test("NkNotes", "org.nextks.notes", "org.nextks.notes.flatpak-release.json", [
+              ["0.1.5","ac39071fdb60ada6034f8c0eda35c6e45cfc49ec9edcc13b59eff7ebd7f73239","d780564922945344f372e1388b4e7bd15a383617"]
+              if arch == "x86_64" else ["0.1.6","965317474e12c23a8d5f66675c01568ca94e4a49f2308bb7c392a7d84e24e047","83c5e735259bc85a4962e462a3b35547e533f8c1"],
+              ["0.1.7","7be9b040c424ccf77d955d81d1b2f46258ffad30eaa1947ce5a06ecc066c70c8","327ac8799f3cb4dfbe38309921055453018f7f7a"],
+          ])
+          PY
+          xvfb-run -a -s '-screen 0 1360x900x24' dbus-run-session -- /usr/bin/python3 -I -u smoke.py
