@@ -17,6 +17,7 @@ navigation uses its existing semantic monochrome glyphs.
 - `org.nextkde.KMusic`: `NextKde/NkMusic`, `data/kmusic.svg`.
 - `org.nextkde.ListenFree`: `NextKde/ListenFree`, `music_player_desktop/assets/icons/app.svg`.
 - `org.nextkde.NkMail`: `NextKde/NkMail`, `data/nkmail.svg`.
+- `org.nextkde.NkMonitor`: `NextKde/NkMonitor`, `data/org.nextkde.NkMonitor.svg` (GPL-3.0-only, see `NkMonitor-LICENSE`).
 - `org.nextks.calendar`: `NextKde/kos-apps`, `apps/org.nextks.calendar/data/kos-calendar.svg`.
 - `org.nextks.calculator`: `NextKde/kos-apps`, `apps/org.nextks.calculator/data/kos-calculator.svg`.
 - `org.nextks.notes`: `NextKde/NkNotes`, `packaging/org.nextks.notes.svg`.
