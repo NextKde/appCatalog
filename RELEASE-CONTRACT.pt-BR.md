@@ -1,5 +1,7 @@
 # Contrato de lançamento GitHub / Flatpak
 
+Para aplicações Linux pré-compiladas, consulte o [contrato de pacotes nativos](docs/NativeBundles.md). Os campos de Flatpak abaixo são exclusivos desse formato.
+
 [English e exemplo JSON completo](RELEASE-CONTRACT.md) · [简体中文](RELEASE-CONTRACT.zh-CN.md)
 
 O cliente consulta `https://api.github.com/repos/OWNER/REPOSITORY/releases/latest` do repositório registrado. Aceita apenas Releases publicados e estáveis com tag `vX.Y.Z`, sem rascunho ou pré-lançamento. Os anexos exigidos devem ter nomes únicos. Downloads ficam restritos ao repositório registrado e aos redirecionamentos para o CDN de Releases do GitHub.

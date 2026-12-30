@@ -1,5 +1,7 @@
 # GitHub Release / Flatpak contract
 
+For precompiled Linux applications, follow the separate [native bundle contract](docs/NativeBundles.md). The Flatpak-specific fields below apply only to Flatpak.
+
 [简体中文](RELEASE-CONTRACT.zh-CN.md) · [Português (Brasil)](RELEASE-CONTRACT.pt-BR.md)
 
 [Qt runtime guide](docs/QtRuntime.md)

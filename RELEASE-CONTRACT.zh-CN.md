@@ -1,5 +1,7 @@
 # GitHub Release / Flatpak 发行协议
 
+预编译 Linux 应用使用独立的[原生包协议](docs/NativeBundles.zh-CN.md)。下文的 Flatpak 专用字段仅适用于 Flatpak。
+
 [English / 完整 JSON 示例](RELEASE-CONTRACT.md) · [Qt runtime](docs/QtRuntime.zh-CN.md)
 
 客户端访问登记仓库的 `https://api.github.com/repos/OWNER/REPOSITORY/releases/latest`，只接受正式、非预发行的 `vX.Y.Z`。每个必需附件名称必须唯一，下载限于登记 GitHub 仓库及其 Release CDN 跳转。

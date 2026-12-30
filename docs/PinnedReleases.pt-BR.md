@@ -1,5 +1,7 @@
 # Versões aprovadas e ícones
 
+Para aplicações Linux pré-compiladas, consulte o [contrato de pacotes nativos](NativeBundles.md). Os campos de Flatpak abaixo são exclusivos desse formato.
+
 [English](PinnedReleases.md) · [简体中文](PinnedReleases.zh-CN.md)
 
 No modo normal, o cliente baixa um catálogo assinado por origem e compara as versões aprovadas com as instalações locais. Não consulta cada repositório de aplicativo. Cada nova versão precisa de um PR e da publicação de um novo catálogo assinado.

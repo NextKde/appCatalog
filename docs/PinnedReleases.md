@@ -1,5 +1,7 @@
 # Approved versions and icons
 
+For precompiled Linux applications, follow the separate [native bundle contract](NativeBundles.md). The Flatpak-specific fields below apply only to Flatpak.
+
 [简体中文](PinnedReleases.zh-CN.md) · [Português (Brasil)](PinnedReleases.pt-BR.md)
 
 Normal Settings checks download one signed catalog per configured source and compare its approved versions with local installations. They do not scan application repositories. Publishing a newer upstream Release alone does not make it available to normal clients; each update needs a catalog PR and a new signed catalog.
