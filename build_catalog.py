@@ -174,6 +174,8 @@ def load_widgets():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--verify-native-releases", action="store_true",
+                        help="Check public GitHub tags, original manifests and archives for active native pins")
     parser.add_argument("--check-native-assets", type=Path,
                         help="Directory of the downloaded native archives to verify in --check mode")
     parser.add_argument("--source-id", default="nextkde")
@@ -184,10 +186,17 @@ def main():
     parser.add_argument("--revision", help="Full catalog Git commit containing the reviewed icons")
     args = parser.parse_args()
     catalogs = {"apps": load_apps(), "widgets": load_widgets()}
+    selected = [a for a in catalogs["apps"] if a["format"] == "native-bundle" and a["release"]
+                and a.get("status", "active") == "active"]
+    if selected and not args.check and not args.verify_native_releases:
+        parser.error("Catalog assembly with active native releases requires --verify-native-releases")
+    if args.verify_native_releases:
+        from native_public import check_public
+        for app in selected:
+            check_public(app, release_data(app))
     if args.check_native_assets:
         if not args.check:
             parser.error("--check-native-assets requires --check")
-        selected = [a for a in catalogs["apps"] if a["format"] == "native-bundle" and a["release"]]
         if not selected:
             parser.error("No approved native assets to check")
         for app in selected:

@@ -19,14 +19,18 @@ jobs:
     runs-on: ubuntu-24.04
     environment: catalog-release
     steps:
-      - uses: actions/checkout@v4
-      - name: Assemble
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Reserve the next catalog sequence
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           sequence=$(python3 next_catalog_sequence.py)
           echo "SEQUENCE=$sequence" >> "$GITHUB_ENV"
-          python3 build_catalog.py --source-id nextkde --sequence "$sequence" --repository "$GITHUB_REPOSITORY" --revision "$GITHUB_SHA"
+      - name: Verify public native artifacts and assemble without signing credentials
+        run: |
+          python3 build_catalog.py --verify-native-releases --source-id nextkde --sequence "$SEQUENCE" --repository "$GITHUB_REPOSITORY" --revision "$GITHUB_SHA"
       - name: Sign
         env:
           CATALOG_SIGNING_PRIVATE_KEY: ${{ secrets.CATALOG_SIGNING_PRIVATE_KEY }}

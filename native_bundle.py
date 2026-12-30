@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import struct
+import tarfile
 
 
 MAX_BYTES = 32 * 1024 * 1024
@@ -107,13 +109,56 @@ def validate_manifest(raw, manifest, app, signature):
         require(not signature, "Unpinned native signature")
 
 
+def check_ustar(payload, arch, installed):
+    """Check the same narrow wire format as Settings without unpacking files."""
+    needed = {"bin/app", "share/icon.png"}
+    seen = set()
+    offset = total = 0
+    while offset + 512 <= len(payload) and payload[offset]:
+        header = payload[offset:offset + 512]
+        name = header[:100].split(b"\0", 1)[0].decode("ascii")
+        require(name in needed or (re.fullmatch(r"licenses/[A-Za-z0-9][A-Za-z0-9._-]{0,79}", name)
+                and ".." not in name), "Unexpected archive path")
+        require(name not in seen and len(seen) < 18, "Duplicate or excessive archive entries")
+        seen.add(name)
+        require(re.fullmatch(rb"[0-7]{11}", header[124:135]), "Invalid USTAR size")
+        size = int(header[124:135], 8)
+        item = tarfile.TarInfo(name)
+        item.size, item.mode = size, 0o755 if name == "bin/app" else 0o644
+        require(header == item.tobuf(format=tarfile.USTAR_FORMAT), "Non-canonical USTAR record")
+        offset += 512
+        end = offset + size
+        padded = (end + 511) & ~511
+        require(size and padded <= len(payload) and not any(payload[end:padded]), "Invalid file bounds or padding")
+        if name == "bin/app":
+            require(size >= 64 and payload[offset:offset + 7] == b"\x7fELF\x02\x01\x01"
+                    and struct.unpack_from("<HH", payload, offset + 16) == (3, {"x86_64": 62, "aarch64": 183}[arch]),
+                    "Expected a 64-bit PIE for the selected architecture")
+        elif name == "share/icon.png":
+            require(33 <= size <= 512 * 1024 and payload[offset:offset + 8] == b"\x89PNG\r\n\x1a\n"
+                    and payload[offset + 12:offset + 16] == b"IHDR"
+                    and all(0 < n <= 1024 for n in struct.unpack_from(">II", payload, offset + 16)),
+                    "Invalid market icon")
+        else:
+            require(size <= 1024 * 1024, "License is too large")
+        offset = padded
+        total += size
+    require(needed <= seen and len(seen) >= 3 and installed == total and len(payload) - offset >= 1024
+            and not any(memoryview(payload)[offset:]), "Invalid native layout, installed size or trailer")
+
+
+def verify_asset(data, arch, bundle, publisher):
+    require(len(data) == bundle["size"] and hashlib.sha256(data).hexdigest() == bundle["sha256"],
+            "Native asset size or digest mismatch")
+    if publisher:
+        verify_signature(data, signature_bytes(bundle["signature"]), publisher)
+    check_ustar(data, arch, bundle["installedSize"])
+
+
 def verify_assets(folder, manifest, publisher):
     """Review the exact public downloads without running or installing them."""
-    for bundle in manifest["bundles"].values():
+    for arch, bundle in manifest["bundles"].items():
         asset = folder / bundle["asset"]
         require(asset.is_file() and not asset.is_symlink() and asset.stat().st_size == bundle["size"],
                 "Missing or mismatched native asset")
-        data = asset.read_bytes()
-        require(hashlib.sha256(data).hexdigest() == bundle["sha256"], "Native asset digest mismatch")
-        if publisher:
-            verify_signature(data, signature_bytes(bundle["signature"]), publisher)
+        verify_asset(asset.read_bytes(), arch, bundle, publisher)

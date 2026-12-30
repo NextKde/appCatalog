@@ -12,3 +12,7 @@
 - 每个包为不超过 32 MiB 的普通 USTAR。仅包含 `bin/app`（0755 的 Linux ELF）、`share/icon.png`（0644，最大 512 KiB、1024 像素见方）及 `licenses/` 下 1 至 16 个常规文件（0644，单文件最多 1 MiB）。许可证文件名匹配 `[A-Za-z0-9][A-Za-z0-9._-]{0,79}`，不含连续点号。禁止目录条目、特殊类型、链接、重复路径、其他路径及脚本。所有者名称为空，UID、GID、时间戳为零。按 512 字节对齐并用零填充，结尾至少两个全零块。`size` 为归档大小，`installedSize` 为未填充的文件大小之和。
 - 必须核验目录签名、发布来源和每个归档的 SHA-256。配置了发布者时，其原有密钥先给每个原始归档生成分离签名，将签名字节以 Base64 写入对应的 `signature`，再给最终原始清单签名。`release.signatureFile` 指向 `releases/<appId>.native-release.json.sig`。两种签名都必须匹配固定的主指纹，摘要算法仅允许 SHA-256、SHA-384 或 SHA-512。未配置发布者时省略这两个签名字段。
 - 运行 `python3 build_catalog.py --check` 和 `python3 -m unittest discover -s tests`。下载全部选定的原生归档后用 `python3 build_catalog.py --check --check-native-assets <目录>` 复核。该命令不会执行归档中的应用。正式签发前需另行通过客户端安装、更新、失败回退、取消和卸载验收。
+
+## 签名前检查
+
+签名前运行 `python3 build_catalog.py --check --verify-native-releases`。生成含有效原生版本的正式目录也必须加上 `--verify-native-releases`。校验程序逐项核对正式标签、源码提交、原始清单、可选签名和全部原生附件的摘要与 USTAR 布局。校验步骤不使用签名凭据，也不执行安装包。已撤回或停用的条目不依赖仍能下载的附件。兼容 Settings 发布且同架构、同一份归档在目标发行版均通过实际安装运行之前，保留旧目录。

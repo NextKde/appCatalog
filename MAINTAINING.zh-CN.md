@@ -34,7 +34,7 @@
 ```sh
 python3 build_catalog.py --check
 python3 -m unittest discover -s tests
-python3 build_catalog.py --sequence 1
+python3 build_catalog.py --verify-native-releases --sequence 1
 # 签名后，将公开文件送回虚拟机验签：
 gpgv --keyring ./catalog-public.gpg dist/catalog.json.sig dist/catalog.json
 gpgv --keyring ./catalog-public.gpg dist/widgets.json.sig dist/widgets.json
