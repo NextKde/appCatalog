@@ -18,7 +18,7 @@
 1. 创建 `catalog-release` environment，设置维护者审核和 main 分支限制。
 2. 配置 `CATALOG_SIGNING_PRIVATE_KEY`（ASCII armored 私钥）；需要口令时配置 `CATALOG_SIGNING_PASSPHRASE`。不要写进仓库或日志。
 3. 确认公钥与 `catalog-public.gpg`、`catalog-fingerprint.txt` 和客户端固定公钥一致。生成另一把密钥不会自动被现有客户端信任。
-4. 在 main 手动运行工作流，填写递增整数 sequence。工作流生成目录、对原始字节签名、验签，然后发布上述四个附件。
+4. 应用或插件条目、发行清单、签名或 PNG 图标合入 `main` 后，工作流会自动请求 `catalog-release` 审批。续期时也可在 `main` 手动运行，无需填写序号。审批后工作流取所有 `catalog-N` Release 和标签中的最大序号加一（首次为 1），生成目录、签名、验签并发布四个附件。若 `main` 已更新，请审批最新任务或在 `main` 重新发起。
 5. 在开发虚拟机刷新客户端，确认序号、有效期、应用显示与安装计划后再宣布可用。
 
 默认有效期 30 天，即使没有条目变化也要在到期前发布更高序号。过期目录不能授权安装或更新。不得复用序号、重排已签名 JSON、修改已有目录 Release 或删除历史重置计数。修正需要新序号；发布成功不等于客户端验收通过。

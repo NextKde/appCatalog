@@ -1,10 +1,13 @@
 name: Publish catalog
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/*.json'
+      - 'widgets/*.json'
+      - 'releases/**'
+      - 'icons/*.png'
   workflow_dispatch:
-    inputs:
-      sequence:
-        description: Increasing sequence for both catalogs (never reuse)
-        required: true
 permissions:
   contents: write
 concurrency:
@@ -19,19 +22,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Assemble
         env:
-          SEQUENCE: ${{ inputs.sequence }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 build_catalog.py --source-id nextkde --sequence "$SEQUENCE" --repository "$GITHUB_REPOSITORY" --revision "$GITHUB_SHA"
-          # Fail closed if Release history cannot be read. No duplicate or older tags.
-          gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name' > /tmp/catalog-tags
-          python3 - <<'PY'
-          import os, pathlib, re
-          sequence = int(os.environ['SEQUENCE'])
-          for tag in pathlib.Path('/tmp/catalog-tags').read_text().splitlines():
-              if re.fullmatch(r'catalog-[0-9]+', tag) and int(tag[8:]) >= sequence:
-                  raise SystemExit('Sequence must exceed all prior catalog releases')
-          PY
+          sequence=$(python3 next_catalog_sequence.py)
+          echo "SEQUENCE=$sequence" >> "$GITHUB_ENV"
+          python3 build_catalog.py --source-id nextkde --sequence "$sequence" --repository "$GITHUB_REPOSITORY" --revision "$GITHUB_SHA"
       - name: Sign
         env:
           CATALOG_SIGNING_PRIVATE_KEY: ${{ secrets.CATALOG_SIGNING_PRIVATE_KEY }}
@@ -50,5 +45,11 @@ jobs:
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          SEQUENCE: ${{ inputs.sequence }}
-        run: gh release create "catalog-$SEQUENCE" dist/catalog.json dist/catalog.json.sig dist/widgets.json dist/widgets.json.sig --target "$GITHUB_SHA" --latest --title "Applications and widgets $SEQUENCE" --notes "Signed NextKDE application and widget catalogs."
+        run: |
+          # A manual publication outside Actions may have claimed this number.
+          next=$(python3 next_catalog_sequence.py)
+          if [[ "$next" != "$SEQUENCE" ]]; then
+            echo "::error::Catalog history changed during signing. Start a new run."
+            exit 1
+          fi
+          gh release create "catalog-$SEQUENCE" dist/catalog.json dist/catalog.json.sig dist/widgets.json dist/widgets.json.sig --target "$GITHUB_SHA" --latest --title "Applications and widgets $SEQUENCE" --notes "Signed NextKDE application and widget catalogs."
