@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-10",
+  "updated": "2026-12-30",
   "renderer": "Qt SVG 6.10.2 / ksvgtopng in dedicated VM",
   "dimensions": [
     256,
@@ -29,6 +29,15 @@
       "path": "data/nkmail.svg",
       "svgSha256": "9a4321680293d2c92d92e76ac524609cd554d3954ed46c558274f25a07ec4c47",
       "pngSha256": "8125a1378670c85d5a7127c35c0929165dea6a41f55d75989bdd517e20a78b6a"
+    },
+    {
+      "appId": "org.nextkde.NkMonitor",
+      "repository": "NextKde/NkMonitor",
+      "revision": "a6b9359d3f0bf1dacaf7daa2ea5247028ab9cc55",
+      "path": "data/org.nextkde.NkMonitor.svg",
+      "renderer": "Qt SVG 6.12.0 / ksvgtopng",
+      "svgSha256": "43888617752d80af84bdcec0afa0551ebb2df71310859ff489ca6e59813f6d66",
+      "pngSha256": "2f26173b9ab8f7e0b42bd106e2fa3bfd6201d2b68c3447ca0a2cdf92715e15ee"
     },
     {
       "appId": "org.nextks.calendar",
