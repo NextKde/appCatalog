@@ -1,5 +1,7 @@
 # 批准版本与图标
 
+预编译 Linux 应用使用独立的[原生包协议](NativeBundles.zh-CN.md)。下文的 Flatpak 专用字段仅适用于 Flatpak。
+
 [English](PinnedReleases.md) · [Português (Brasil)](PinnedReleases.pt-BR.md)
 
 正常模式每个来源只获取一份签名目录，与本地安装版本比较，不扫描各应用仓库。开发者发布新版 Release 后，还需提交目录 PR 并发布新签名目录，新版才对正常客户端上架。
