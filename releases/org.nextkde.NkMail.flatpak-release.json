@@ -1,20 +1,34 @@
 {
   "schemaVersion": 2,
   "appId": "org.nextkde.NkMail",
-  "version": "0.1.2",
-  "revision": "fbc4f652ffdc1cb73472be458ca23928dd29e619",
+  "version": "0.1.4",
+  "revision": "ca93667253d54f28999316b0a6e79e75bdc84135",
   "bundles": {
     "x86_64": {
-      "asset": "org.nextkde.NkMail-0.1.2-x86_64.flatpak",
+      "asset": "org.nextkde.NkMail-0.1.4-x86_64.flatpak",
       "ref": "app/org.nextkde.NkMail/x86_64/stable",
-      "commit": "f9e15e563ad080803dacd3c1e2d67f9559df2528b72e97a4e6cb71c4243e986e",
-      "sha256": "a981467854ce3689cb9b6f39cbf09b316d4585c8c6534f3ec3d3d4ac0e9964a7",
-      "size": 135339072,
-      "installedSize": 514486297,
+      "commit": "f8963f3162f00d7a3d1d333e701b1d71a5e18050d80f2729e7537f8a9b6833be",
+      "sha256": "46049897122fce731de4c7af7617318e9ad53ce50faa595ed130b799c3cfe9b2",
+      "size": 135547224,
+      "installedSize": 514478206,
       "metadata": "W0FwcGxpY2F0aW9uXQpuYW1lPW9yZy5uZXh0a2RlLk5rTWFpbApydW50aW1lPW9yZy5rZGUuUGxhdGZvcm0veDg2XzY0LzYuMTEKc2RrPW9yZy5rZGUuU2RrL3g4Nl82NC82LjExCmJhc2U9YXBwL2lvLnF0LnF0d2ViZW5naW5lLkJhc2VBcHAveDg2XzY0LzYuMTEKY29tbWFuZD1ua21haWwKCltDb250ZXh0XQpzaGFyZWQ9bmV0d29yaztpcGM7CnNvY2tldHM9eDExO3dheWxhbmQ7ZmFsbGJhY2steDExOwpkZXZpY2VzPWRyaTsKZmlsZXN5c3RlbXM9eGRnLWNvbmZpZy9rZGVnbG9iYWxzOnJvOwoKW1Nlc3Npb24gQnVzIFBvbGljeV0Kb3JnLmZyZWVkZXNrdG9wLnNlY3JldHM9dGFsawpvcmcuZnJlZWRlc2t0b3AuTm90aWZpY2F0aW9ucz10YWxrCm9yZy5rZGUua3dhbGxldGQ1PXRhbGsKb3JnLmtkZS5TdGF0dXNOb3RpZmllcldhdGNoZXI9dGFsawpvcmcua2RlLktHbG9iYWxTZXR0aW5ncz10YWxrCm9yZy5OZXh0S2RlLk5rTWFpbD1vd24KY29tLmNhbm9uaWNhbC5BcHBNZW51LlJlZ2lzdHJhcj10YWxrCm9yZy5rZGUua2NvbmZpZy5ub3RpZnk9dGFsawpvcmcua2RlLmt3YWxsZXRkNj10YWxrCgpbRW52aXJvbm1lbnRdClFUV0VCRU5HSU5FX0RJQ1RJT05BUklFU19QQVRIPS9hcHAvcXR3ZWJlbmdpbmVfZGljdGlvbmFyaWVzClFUV0VCRU5HSU5FUFJPQ0VTU19QQVRIPS9hcHAvYmluL1F0V2ViRW5naW5lUHJvY2VzcwpRTUxfSU1QT1JUX1BBVEg9L2FwcC9saWIvcXQ2L3FtbDovYXBwL2xpYi9xbWwKUVRfUVBBX1BMQVRGT1JNVEhFTUU9eGRnZGVza3RvcHBvcnRhbAoKW0V4dGVuc2lvbiBvcmcubmV4dGtkZS5Oa01haWwuRGVidWddCmRpcmVjdG9yeT1saWIvZGVidWcKYXV0b2RlbGV0ZT10cnVlCm5vLWF1dG9kb3dubG9hZD10cnVlCgpbQnVpbGRdCmJ1aWx0LWV4dGVuc2lvbnM9b3JnLm5leHRrZGUuTmtNYWlsLkRlYnVnO29yZy5uZXh0a2RlLk5rTWFpbC5Tb3VyY2VzOwo=",
       "metadataSha256": "d1632de77143b87269baf264216833bfc575a35400c7f0c8834a4d0c36c50de3",
       "runtime": {
         "ref": "runtime/org.kde.Platform/x86_64/6.11"
+      },
+      "requiredExtensions": []
+    },
+    "aarch64": {
+      "asset": "org.nextkde.NkMail-0.1.4-aarch64.flatpak",
+      "ref": "app/org.nextkde.NkMail/aarch64/stable",
+      "commit": "94145c7ea15fd543fab123005a101299d5fbaaa7fb9987f271db258958d286a4",
+      "sha256": "62fde301d358c06826c1fbd9cab2da7262ed300c14e76d5f5d5b8cbb257aa0db",
+      "size": 124462256,
+      "installedSize": 497875451,
+      "metadata": "W0FwcGxpY2F0aW9uXQpuYW1lPW9yZy5uZXh0a2RlLk5rTWFpbApydW50aW1lPW9yZy5rZGUuUGxhdGZvcm0vYWFyY2g2NC82LjExCnNkaz1vcmcua2RlLlNkay9hYXJjaDY0LzYuMTEKYmFzZT1hcHAvaW8ucXQucXR3ZWJlbmdpbmUuQmFzZUFwcC9hYXJjaDY0LzYuMTEKY29tbWFuZD1ua21haWwKCltDb250ZXh0XQpzaGFyZWQ9bmV0d29yaztpcGM7CnNvY2tldHM9eDExO3dheWxhbmQ7ZmFsbGJhY2steDExOwpkZXZpY2VzPWRyaTsKZmlsZXN5c3RlbXM9eGRnLWNvbmZpZy9rZGVnbG9iYWxzOnJvOwoKW1Nlc3Npb24gQnVzIFBvbGljeV0Kb3JnLmZyZWVkZXNrdG9wLnNlY3JldHM9dGFsawpvcmcuZnJlZWRlc2t0b3AuTm90aWZpY2F0aW9ucz10YWxrCm9yZy5rZGUua3dhbGxldGQ1PXRhbGsKb3JnLmtkZS5TdGF0dXNOb3RpZmllcldhdGNoZXI9dGFsawpvcmcua2RlLktHbG9iYWxTZXR0aW5ncz10YWxrCm9yZy5OZXh0S2RlLk5rTWFpbD1vd24KY29tLmNhbm9uaWNhbC5BcHBNZW51LlJlZ2lzdHJhcj10YWxrCm9yZy5rZGUua2NvbmZpZy5ub3RpZnk9dGFsawpvcmcua2RlLmt3YWxsZXRkNj10YWxrCgpbRW52aXJvbm1lbnRdClFUV0VCRU5HSU5FX0RJQ1RJT05BUklFU19QQVRIPS9hcHAvcXR3ZWJlbmdpbmVfZGljdGlvbmFyaWVzClFUV0VCRU5HSU5FUFJPQ0VTU19QQVRIPS9hcHAvYmluL1F0V2ViRW5naW5lUHJvY2VzcwpRTUxfSU1QT1JUX1BBVEg9L2FwcC9saWIvcXQ2L3FtbDovYXBwL2xpYi9xbWwKUVRfUVBBX1BMQVRGT1JNVEhFTUU9eGRnZGVza3RvcHBvcnRhbAoKW0V4dGVuc2lvbiBvcmcubmV4dGtkZS5Oa01haWwuRGVidWddCmRpcmVjdG9yeT1saWIvZGVidWcKYXV0b2RlbGV0ZT10cnVlCm5vLWF1dG9kb3dubG9hZD10cnVlCgpbQnVpbGRdCmJ1aWx0LWV4dGVuc2lvbnM9b3JnLm5leHRrZGUuTmtNYWlsLkRlYnVnO29yZy5uZXh0a2RlLk5rTWFpbC5Tb3VyY2VzOwo=",
+      "metadataSha256": "17f038254b78b646e30a0acccaaa1ae36f32896e828b9213f46f84ec10cbccb8",
+      "runtime": {
+        "ref": "runtime/org.kde.Platform/aarch64/6.11"
       },
       "requiredExtensions": []
     }

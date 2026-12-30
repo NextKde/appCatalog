@@ -17,8 +17,8 @@
   "status": "active",
   "icon": "icons/org.nextks.notes.png",
   "release": {
-    "version": "0.1.5",
-    "tag": "v0.1.5",
+    "version": "0.1.7",
+    "tag": "v0.1.7",
     "manifestFile": "releases/org.nextks.notes.flatpak-release.json"
   }
 }

@@ -1,20 +1,34 @@
 {
   "schemaVersion": 2,
   "appId": "org.nextks.notes",
-  "version": "0.1.5",
-  "revision": "d780564922945344f372e1388b4e7bd15a383617",
+  "version": "0.1.7",
+  "revision": "327ac8799f3cb4dfbe38309921055453018f7f7a",
   "bundles": {
     "x86_64": {
-      "asset": "org.nextks.notes-0.1.5-x86_64.flatpak",
+      "asset": "org.nextks.notes-0.1.7-x86_64.flatpak",
       "ref": "app/org.nextks.notes/x86_64/stable",
-      "commit": "335b76327211d5cdf3e79a217ac4f83a388c578ef4d86e1eef107f83711af547",
-      "sha256": "378d823be0ad0ef54ec5aae5c5a23ca15e320481d13efd98b09572344cdc5156",
-      "size": 137826032,
+      "commit": "cd305dd443540739fd9b93b5d9fd0b84d7b7945b485a33dbc8205aa7100e5802",
+      "sha256": "f776e2f56a8c4ba0e6499136ca21c87db1990dde875bfa7fe5140d8bc4e73c8c",
+      "size": 138374568,
       "metadata": "W0FwcGxpY2F0aW9uXQpuYW1lPW9yZy5uZXh0a3Mubm90ZXMKcnVudGltZT1vcmcua2RlLlBsYXRmb3JtL3g4Nl82NC82LjExCnNkaz1vcmcua2RlLlNkay94ODZfNjQvNi4xMQpiYXNlPWFwcC9pby5xdC5xdHdlYmVuZ2luZS5CYXNlQXBwL3g4Nl82NC82LjExCmNvbW1hbmQ9bmV4dG5vdGVzCgpbQ29udGV4dF0Kc2hhcmVkPWlwYzsKc29ja2V0cz14MTE7d2F5bGFuZDtmYWxsYmFjay14MTE7CmRldmljZXM9ZHJpOwpmaWxlc3lzdGVtcz1ob21lOnJvO3hkZy1jb25maWcva2RlZ2xvYmFsczpybzsKCltTZXNzaW9uIEJ1cyBQb2xpY3ldCmNvbS5jYW5vbmljYWwuQXBwTWVudS5SZWdpc3RyYXI9dGFsawpvcmcua2RlLmtjb25maWcubm90aWZ5PXRhbGsKb3JnLmtkZS5LR2xvYmFsU2V0dGluZ3M9dGFsawoKW0Vudmlyb25tZW50XQpRVFdFQkVOR0lORVBST0NFU1NfUEFUSD0vYXBwL2Jpbi9RdFdlYkVuZ2luZVByb2Nlc3MKUVRfUVBBX1BMQVRGT1JNVEhFTUU9eGRnZGVza3RvcHBvcnRhbApRTUxfSU1QT1JUX1BBVEg9L2FwcC9saWIvcXQ2L3FtbDovYXBwL2xpYi9xbWwKCltFeHRlbnNpb24gb3JnLm5leHRrcy5ub3Rlcy5EZWJ1Z10KZGlyZWN0b3J5PWxpYi9kZWJ1ZwphdXRvZGVsZXRlPXRydWUKbm8tYXV0b2Rvd25sb2FkPXRydWUKCltCdWlsZF0KYnVpbHQtZXh0ZW5zaW9ucz1vcmcubmV4dGtzLm5vdGVzLkRlYnVnO29yZy5uZXh0a3Mubm90ZXMuU291cmNlczsK",
       "metadataSha256": "29192e735773d83f556ba4232e0517ab3b949439afbd78d85b939597045b8118",
-      "installedSize": 515839255,
+      "installedSize": 517605339,
       "runtime": {
         "ref": "runtime/org.kde.Platform/x86_64/6.11"
+      },
+      "requiredExtensions": []
+    },
+    "aarch64": {
+      "asset": "org.nextks.notes-0.1.7-aarch64.flatpak",
+      "ref": "app/org.nextks.notes/aarch64/stable",
+      "commit": "745c844cb859886dc1b33bc69a4dc373b4fb58733905c0b034d8379ca82f2b93",
+      "sha256": "6ac00e663e934ae0550ebf0e0e9d117795ba254b0004715de813b5d9cfdfe505",
+      "size": 127364384,
+      "metadata": "W0FwcGxpY2F0aW9uXQpuYW1lPW9yZy5uZXh0a3Mubm90ZXMKcnVudGltZT1vcmcua2RlLlBsYXRmb3JtL2FhcmNoNjQvNi4xMQpzZGs9b3JnLmtkZS5TZGsvYWFyY2g2NC82LjExCmJhc2U9YXBwL2lvLnF0LnF0d2ViZW5naW5lLkJhc2VBcHAvYWFyY2g2NC82LjExCmNvbW1hbmQ9bmV4dG5vdGVzCgpbQ29udGV4dF0Kc2hhcmVkPWlwYzsKc29ja2V0cz14MTE7d2F5bGFuZDtmYWxsYmFjay14MTE7CmRldmljZXM9ZHJpOwpmaWxlc3lzdGVtcz1ob21lOnJvO3hkZy1jb25maWcva2RlZ2xvYmFsczpybzsKCltTZXNzaW9uIEJ1cyBQb2xpY3ldCmNvbS5jYW5vbmljYWwuQXBwTWVudS5SZWdpc3RyYXI9dGFsawpvcmcua2RlLmtjb25maWcubm90aWZ5PXRhbGsKb3JnLmtkZS5LR2xvYmFsU2V0dGluZ3M9dGFsawoKW0Vudmlyb25tZW50XQpRVFdFQkVOR0lORVBST0NFU1NfUEFUSD0vYXBwL2Jpbi9RdFdlYkVuZ2luZVByb2Nlc3MKUVRfUVBBX1BMQVRGT1JNVEhFTUU9eGRnZGVza3RvcHBvcnRhbApRTUxfSU1QT1JUX1BBVEg9L2FwcC9saWIvcXQ2L3FtbDovYXBwL2xpYi9xbWwKCltFeHRlbnNpb24gb3JnLm5leHRrcy5ub3Rlcy5EZWJ1Z10KZGlyZWN0b3J5PWxpYi9kZWJ1ZwphdXRvZGVsZXRlPXRydWUKbm8tYXV0b2Rvd25sb2FkPXRydWUKCltCdWlsZF0KYnVpbHQtZXh0ZW5zaW9ucz1vcmcubmV4dGtzLm5vdGVzLkRlYnVnO29yZy5uZXh0a3Mubm90ZXMuU291cmNlczsK",
+      "metadataSha256": "2d2c7e3dded64b6f80e4600394b829e362a3c3c4c484499b51a6d212882161c8",
+      "installedSize": 501015112,
+      "runtime": {
+        "ref": "runtime/org.kde.Platform/aarch64/6.11"
       },
       "requiredExtensions": []
     }
