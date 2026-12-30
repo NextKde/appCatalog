@@ -42,7 +42,7 @@ PR 工作流只检查数据结构，不下载或运行投稿者的程序，不�
 
 1. 审核并合并投稿。在 GitHub 设置 `catalog-release` environment，由维护者配置审批人员。
 2. environment secret `CATALOG_SIGNING_PRIVATE_KEY` 保存 ASCII armored 签名私钥；需要口令时配置 `CATALOG_SIGNING_PASSPHRASE`。
-3. 手动运行 Publish catalog，填写高于历史所有发布的整数序号。默认有效期 30 天，过期前重新发布。
+3. 目录内容合入 `main` 后，审批自动发起的 **Publish catalog**。工作流自动编号。默认有效期 30 天，没有内容变更时也可在到期前手动发起续期。
 4. 工作流分别签名并验签，向同一正式 Release 上传两份目录和两份签名。
 
 发布必须使用信任根对应的私钥。仓库中的 `catalog-public.gpg` 及 `catalog-fingerprint.txt` 是当前客户端 bootstrap 信任根的公开信息；私钥不在仓库中。当前沿用核心已内置的发布公钥作为启动信任根，不自动生成或偷偷替换密钥。若改用独立目录密钥，首次客户端发行前必须同步 pin 新公钥。

@@ -21,7 +21,7 @@ A assinatura do catálogo e o SHA-256 do pacote são obrigatórios. O campo opci
 
 A assinatura do catálogo protege o hash aprovado; substituir pacote e manifest no repositório do aplicativo não altera esse hash. A confiança depende da revisão e da chave do mantenedor do catálogo. Assinaturas e hashes não garantem que o aplicativo seja inofensivo.
 
-A assinatura manual pode manter a chave fora do GitHub. Para usar o workflow, os mantenedores configuram o ambiente `catalog-release`, o secret `CATALOG_SIGNING_PRIVATE_KEY` e, se necessário, `CATALOG_SIGNING_PASSPHRASE`. A chave deve corresponder à chave pública fixada pelo cliente. Execute **Publish catalog** com sequência maior que todas as anteriores, antes do vencimento padrão de 30 dias. Nunca publique chaves privadas ou reutilize sequências. Veja [Manutenção](MAINTAINING.pt-BR.md).
+A assinatura manual pode manter a chave fora do GitHub. Para usar o workflow, os mantenedores configuram o ambiente `catalog-release`, o secret `CATALOG_SIGNING_PRIVATE_KEY` e, se necessário, `CATALOG_SIGNING_PASSPHRASE`. A chave deve corresponder à chave pública fixada pelo cliente. Quando o conteúdo do catálogo mudar em `main`, aprove **Publish catalog**. A numeração é automática. Para renovar antes de 30 dias sem alterações, execute o workflow manualmente. Nunca publique chaves privadas ou reutilize sequências. Veja [Manutenção](MAINTAINING.pt-BR.md).
 
 ## Catálogos de terceiros
 
