@@ -321,6 +321,19 @@ def sign(pins):
             run("gpgconf", "--homedir", home, "--kill", "all", stderr=sp.DEVNULL)
 
 
+def installed(pins, expected):
+    arch = os.uname().machine
+    old = "bd3f71a43c9b541531131bdadbfd17c267b080727013bcce1d585df0a4ca427a"
+    check(expected == pins[arch]["commit"] or (arch == "x86_64" and expected == old),
+          "Unknown installation")
+    user = Flatpak.Installation.new_user()
+    ref = user.get_installed_ref(Flatpak.RefKind.APP, APP, arch, "stable", None)
+    remote = user.get_remote_by_name(ref.get_origin(), None)
+    check(ref.get_commit() == expected and remote.get_gpg_verify() and not remote.get_url(),
+          "Wrong installed identity, implicit origin or missing signature enforcement")
+    signed_commit(open_repo(Path(user.get_path().get_path()) / "repo"), expected)
+
+
 if __name__ == "__main__":
     os.umask(0o077)
     pins = policy()
@@ -335,6 +348,8 @@ if __name__ == "__main__":
         prepare(pins, full=False)
     elif sys.argv[1:] == ["sign"]:
         sign(pins)
+    elif sys.argv[1:2] == ["installed"] and len(sys.argv) == 3:
+        installed(pins, sys.argv[2])
     elif sys.argv[1:] == ["verify"]:
         validate(pins)
     else:

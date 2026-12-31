@@ -73,6 +73,7 @@ def fetch(path, token, limit, archive=False):
 
 
 def main():
+    require(sys.argv[1:] in ([], ["bundles"]), "Unexpected mode")
     token = os.environ.pop("GH_TOKEN")
     root = Path(os.environ["RUNNER_TEMP"]) / "kmusic-032-input"
     root.mkdir(mode=0o700)
@@ -87,6 +88,8 @@ def main():
         check_artifact(record, pin)
     print("All four artifact identities, origins, sizes and digests match", flush=True)
     for pin in pins:
+        if sys.argv[1:] and pin["name"].startswith("kmusic-ostree-"):
+            continue
         ident = pin["id"]
         data = fetch(f"artifacts/{ident}/zip", token, pin["size"], archive=True)
         require(len(data) == pin["size"] and hashlib.sha256(data).hexdigest() == pin["sha256"],

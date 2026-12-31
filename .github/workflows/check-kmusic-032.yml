@@ -50,3 +50,10 @@ jobs:
           persist-credentials: false
       - name: Build and probe a signed-bundle capable client in a disposable prefix
         run: bash tools/kmusic032/client.sh
+      - name: Check the existing approved x86_64 signed install without launching the app
+        if: matrix.arch == 'x86_64'
+        run: |
+          curl -fsSL --proto '=https' --retry 2 --max-time 90 --max-filesize 2243560 \
+            https://github.com/NextKde/NkMusic/releases/download/v0.3.0/org.nextkde.KMusic-0.3.0-x86_64.flatpak -o "$RUNNER_TEMP/old.flatpak"
+          echo "704e664686bea0b8a1a20146a397108e59ad51fd7a0bd7d8166cf11c33246f16  $RUNNER_TEMP/old.flatpak" | sha256sum -c -
+          dbus-run-session -- bash tools/kmusic032/install.sh baseline
