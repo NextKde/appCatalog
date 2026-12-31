@@ -1,0 +1,59 @@
+name: Check KMusic 0.3.2 provenance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/check-kmusic-032.yml
+      - .github/workflows/sign-kmusic-032.yml
+      - tools/kmusic032/**
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'NextKde/appCatalog' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/kmusic-032-provenance'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify exact upstream run and read its four immutable artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/kmusic032/fetch.py
+      - name: Install distribution verification tools
+        run: |
+          sudo apt-get -o Acquire::Retries=2 update
+          sudo apt-get install -y --no-install-recommends flatpak ostree python3-gi gir1.2-ostree-1.0 gir1.2-flatpak-1.0 gnupg
+      - name: Check archive safety, manifests, OSTree and publisher verification without secrets
+        run: |
+          /usr/bin/python3 -I tools/kmusic032/test.py
+          /usr/bin/python3 -I tools/kmusic032/release.py preflight
+          curl -fsSL --proto '=https' --retry 2 --max-time 90 --max-filesize 2243560 \
+            https://github.com/NextKde/NkMusic/releases/download/v0.3.0/org.nextkde.KMusic-0.3.0-x86_64.flatpak -o "$RUNNER_TEMP/old.flatpak"
+          echo "704e664686bea0b8a1a20146a397108e59ad51fd7a0bd7d8166cf11c33246f16  $RUNNER_TEMP/old.flatpak" | sha256sum -c -
+          bash tools/kmusic032/offline.sh offline-test < /dev/null
+  client:
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x86_64, aarch64]
+    runs-on: ${{ matrix.arch == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 30
+    env:
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build and probe a signed-bundle capable client in a disposable prefix
+        run: bash tools/kmusic032/client.sh
+      - name: Check the existing approved x86_64 signed install without launching the app
+        if: matrix.arch == 'x86_64'
+        run: |
+          curl -fsSL --proto '=https' --retry 2 --max-time 90 --max-filesize 2243560 \
+            https://github.com/NextKde/NkMusic/releases/download/v0.3.0/org.nextkde.KMusic-0.3.0-x86_64.flatpak -o "$RUNNER_TEMP/old.flatpak"
+          echo "704e664686bea0b8a1a20146a397108e59ad51fd7a0bd7d8166cf11c33246f16  $RUNNER_TEMP/old.flatpak" | sha256sum -c -
+          dbus-run-session -- bash tools/kmusic032/install.sh baseline

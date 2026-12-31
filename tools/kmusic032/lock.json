@@ -1,0 +1,52 @@
+{
+  "appId": "org.nextkde.KMusic",
+  "version": "0.3.2",
+  "revision": "b31792308f6c6bdd5dae9585bd0acd04a7989d80",
+  "repository": "NextKde/NkMusic",
+  "repositoryId": 1427086772,
+  "run": 52742102598,
+  "workflow": 435441323,
+  "fingerprint": "3751DC833ED4BC7E797A9766ADF7411B531A56B4",
+  "architectures": {
+    "x86_64": {
+      "commit": "7eb603fcae03d3a613732c4452b20906b62d432ab387b3ba674e582680a9dec2",
+      "metadataSha256": "69bc66382981d62f5d71bc661571766838b124edaff7bc0150461605acbbb9f3",
+      "manifestSha256": "b79f4c939b248e77925a4f0132e1dc7038a501180cba9acd6acc3eeadc5759cc",
+      "testBundleSha256": "e61c9de800838604ad33bc533269eb6ba404d193e38a3f513fd90ed441650419",
+      "tarSha256": "36ff0698410e584b470891aabd639990e4aad28c1cdab5b3d8fee513ab370be7",
+      "installedSize": 10229786,
+      "ostree": {
+        "id": 18236409552,
+        "name": "kmusic-ostree-x86_64",
+        "size": 52812057,
+        "sha256": "ecd8454e1ec16e33f09f5ede20a36c92536fed9014f8fe5bf478c6159070038a"
+      },
+      "flatpak": {
+        "id": 18237437027,
+        "name": "kmusic-flatpak-x86_64",
+        "size": 2286493,
+        "sha256": "d465069b49d2700cdb1dd94970946c97606ed35312b5983ce3d57b6ab6dc203f"
+      }
+    },
+    "aarch64": {
+      "commit": "f9f886b94af88b311b2aae7eb5ffcce08b578f3d49cde098d3f1ad7044bb9070",
+      "metadataSha256": "4dfc6b06f81cad6bf643758a648f221f1a57c4c6b745e39cc8583525ffab0e91",
+      "manifestSha256": "aba49ecc9955058f39ddadd35004b8b1790f3485f3118ab2a2e1e00e97995b7a",
+      "testBundleSha256": "edf6d36df3353c74fe47a1f9dfeb83c84fa3a6c1012561b497046cb4e5de4c36",
+      "tarSha256": "29ec5e63ce802766c02f7bcc3d671af82600d5c938653090fb6f7bf449207997",
+      "installedSize": 10309748,
+      "ostree": {
+        "id": 18236668824,
+        "name": "kmusic-ostree-aarch64",
+        "size": 52495009,
+        "sha256": "7edb463c2e6018e2e425e7c7121db1018ea85f56f6183c1abcf7eedd6baf1ffc"
+      },
+      "flatpak": {
+        "id": 18237408494,
+        "name": "kmusic-flatpak-aarch64",
+        "size": 2169462,
+        "sha256": "3f0af41a390d960ccd1ced4bf2673099051abf3e6d1d97a6c1898ce369ac2b2a"
+      }
+    }
+  }
+}
