@@ -1,0 +1,58 @@
+"""Negative fixtures only. No secret, network or application launch needed."""
+import copy
+from pathlib import Path
+import runpy
+import tarfile
+import unittest
+
+HERE = Path(__file__).resolve().parent
+verify = runpy.run_path(str(HERE / "release.py"))
+fetch = runpy.run_path(str(HERE / "fetch.py"))
+
+
+class Guards(unittest.TestCase):
+    def test_tars(self):
+        accept = verify["safe_member"]
+        good = tarfile.TarInfo("kmusic-repo/objects/aa/candidate")
+        accept(good, set())
+        for name in ("/tmp/data", "../tmp", "kmusic-repo/../x", "kmusic-repo//bad", "kmusic-repo/./obj",
+                     "kmusic-repo/x\\y", "other-root/x"):
+            with self.assertRaises(ValueError):
+                accept(tarfile.TarInfo(name), set())
+        with self.assertRaises(ValueError):
+            accept(good, {Path(good.name)})
+        for kind in (tarfile.LNKTYPE, tarfile.SYMTYPE, tarfile.CHRTYPE, tarfile.FIFOTYPE):
+            bad = copy.copy(good)
+            bad.type = kind
+            with self.assertRaises(ValueError):
+                accept(bad, set())
+        for field, value in (("mode", 0o4755), ("size", 2**30)):
+            bad = copy.copy(good)
+            setattr(bad, field, value)
+            with self.assertRaises(ValueError):
+                accept(bad, set())
+
+    def test_identity(self):
+        pin = verify["policy"]()["x86_64"]["ostree"]
+        run = dict(id=fetch["RUN"], head_sha=fetch["REVISION"], head_branch="main",
+                   repository_id=fetch["REPO"], head_repository_id=fetch["REPO"])
+        data = dict(id=pin["id"], name=pin["name"], size_in_bytes=pin["size"],
+                    digest="sha256:" + pin["sha256"], expired=False, workflow_run=run)
+        fetch["check_artifact"](data, pin)
+        for field in run:
+            with self.assertRaises(ValueError):
+                fetch["check_artifact"](dict(data, workflow_run={**run, field: "unexpected"}), pin)
+        for field in ("id", "name", "digest", "expired", "size_in_bytes"):
+            with self.assertRaises(ValueError):
+                fetch["check_artifact"]({**data, field: "unexpected"}, pin)
+
+    def test_unsigned_not_publishable(self):
+        pin = verify["policy"]()["x86_64"]
+        with self.assertRaises(ValueError):
+            verify["zip_members"](dict(pin["flatpak"], sha256="0" * 64), {})
+        with self.assertRaises(ValueError):
+            verify["zip_members"](pin["flatpak"], {"unexpected": 1024})
+
+
+if __name__ == "__main__":
+    unittest.main()
