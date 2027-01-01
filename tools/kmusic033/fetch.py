@@ -9,8 +9,8 @@ from urllib.parse import urlsplit
 
 LOCK = json.loads(Path(__file__).with_name("lock.json").read_bytes())
 API = "https://api.github.com/repos/NextKde/NkMusic/actions/"
-RUN = 53111932174
-REVISION = "39dcd78f155dceba5ad09d1385abfd1a78bad9e7"
+RUN = 53143715433
+REVISION = "35f9f7f94ecc527bed03910489f00fd91d1bba0d"
 REPO = 1427086772
 
 
