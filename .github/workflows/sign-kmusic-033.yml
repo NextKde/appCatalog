@@ -1,40 +1,42 @@
-name: Sign KMusic 0.3.2
+name: Sign KMusic 0.3.3
 on:
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: kmusic-032-publisher
+  group: kmusic-033-publisher
   cancel-in-progress: false
 jobs:
   preflight:
-    if: github.repository == 'NextKde/appCatalog' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    if: github.repository == 'NextKde/appCatalog' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_attempt == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Reject stale or duplicate signing requests before processing inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/kmusic033/once.sh
       - name: Download and verify the exact reviewed inputs
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -I tools/kmusic032/fetch.py
+        run: python3 -I tools/kmusic033/fetch.py
       - name: Install distribution verification tools
         run: |
           sudo apt-get -o Acquire::Retries=2 update
           sudo apt-get install -y --no-install-recommends flatpak ostree python3-gi gir1.2-ostree-1.0 gir1.2-flatpak-1.0 gnupg
       - name: Check archive safety, manifests, OSTree and publisher verification without secrets
         run: |
-          /usr/bin/python3 -I tools/kmusic032/test.py
-          /usr/bin/python3 -I tools/kmusic032/release.py preflight
-          curl -fsSL --proto '=https' --retry 2 --max-time 90 --max-filesize 2243560 \
-            https://github.com/NextKde/NkMusic/releases/download/v0.3.0/org.nextkde.KMusic-0.3.0-x86_64.flatpak -o "$RUNNER_TEMP/old.flatpak"
-          echo "704e664686bea0b8a1a20146a397108e59ad51fd7a0bd7d8166cf11c33246f16  $RUNNER_TEMP/old.flatpak" | sha256sum -c -
-          bash tools/kmusic032/offline.sh offline-test < /dev/null
+          /usr/bin/python3 -I tools/kmusic033/test.py
+          /usr/bin/python3 -I tools/kmusic033/release.py preflight
+          bash tools/kmusic033/previous.sh
+          bash tools/kmusic033/offline.sh offline-test < /dev/null
   publisher:
     needs: preflight
-    if: github.repository == 'NextKde/appCatalog' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    if: github.repository == 'NextKde/appCatalog' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_attempt == '1'
     environment: catalog-release
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -46,18 +48,16 @@ jobs:
         run: |
           sudo apt-get -o Acquire::Retries=2 update
           sudo apt-get install -y --no-install-recommends flatpak ostree python3-gi gir1.2-ostree-1.0 gir1.2-flatpak-1.0 gnupg
-      - name: Reject stale authorization, moved music main or an existing tag
-        run: |
-          set -euo pipefail
-          test "$(git ls-remote --refs origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          refs=$(git ls-remote --refs https://github.com/NextKde/NkMusic.git refs/heads/main refs/tags/v0.3.2)
-          test "$refs" = $'b31792308f6c6bdd5dae9585bd0acd04a7989d80\trefs/heads/main'
+      - name: Reject stale or duplicate signing requests before processing inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/kmusic033/once.sh
       - name: Recheck provenance and fetch only the digest-pinned test bundles
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -I tools/kmusic032/fetch.py bundles
+        run: python3 -I tools/kmusic033/fetch.py bundles
       - name: Reconstitute the exact application commits before provisioning any key
-        run: /usr/bin/python3 -I tools/kmusic032/release.py stage
+        run: /usr/bin/python3 -I tools/kmusic033/release.py stage
       - name: Sign two exact commits and the final combined manifest offline
         env:
           CATALOG_SIGNING_PRIVATE_KEY: ${{ secrets.CATALOG_SIGNING_PRIVATE_KEY }}
@@ -67,7 +67,7 @@ jobs:
           set -euo pipefail
           test -n "$CATALOG_SIGNING_PRIVATE_KEY"
           printf '%s\0%s' "$CATALOG_SIGNING_PRIVATE_KEY" "$CATALOG_SIGNING_PASSPHRASE" |
-            (unset CATALOG_SIGNING_PRIVATE_KEY CATALOG_SIGNING_PASSPHRASE; bash tools/kmusic032/offline.sh sign)
+            (unset CATALOG_SIGNING_PRIVATE_KEY CATALOG_SIGNING_PASSPHRASE; bash tools/kmusic033/offline.sh sign)
       - name: Confirm disposal before any upload
         if: always()
         run: |
@@ -79,18 +79,18 @@ jobs:
           done
           test -z "$(find "$RUNNER_TEMP" -maxdepth 1 -name 'kmusic-key-*' -print -quit)"
       - name: Verify exact output against only the published public key
-        run: /usr/bin/python3 -I tools/kmusic032/release.py verify
+        run: /usr/bin/python3 -I tools/kmusic033/release.py verify
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         id: release
         with:
-          name: kmusic-0.3.2-signed-${{ github.run_id }}-${{ github.run_attempt }}
+          name: kmusic-0.3.3-signed-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: error
           retention-days: 14
           path: |
-            ${{ runner.temp }}/kmusic-032-signed/org.nextkde.KMusic-0.3.2-x86_64.flatpak
-            ${{ runner.temp }}/kmusic-032-signed/org.nextkde.KMusic-0.3.2-aarch64.flatpak
-            ${{ runner.temp }}/kmusic-032-signed/flatpak-release.json
-            ${{ runner.temp }}/kmusic-032-signed/flatpak-release.json.sig
+            ${{ runner.temp }}/kmusic-033-signed/org.nextkde.KMusic-0.3.3-x86_64.flatpak
+            ${{ runner.temp }}/kmusic-033-signed/org.nextkde.KMusic-0.3.3-aarch64.flatpak
+            ${{ runner.temp }}/kmusic-033-signed/flatpak-release.json
+            ${{ runner.temp }}/kmusic-033-signed/flatpak-release.json.sig
     outputs:
       artifact: ${{ steps.release.outputs.artifact-id }}
   installed:
@@ -108,17 +108,19 @@ jobs:
         with:
           persist-credentials: false
       - name: Build and probe a signed-bundle capable client in a disposable prefix
-        run: bash tools/kmusic032/client.sh
+        run: bash tools/kmusic033/client.sh
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ needs.publisher.outputs.artifact }}
           merge-multiple: true
-          path: ${{ runner.temp }}/kmusic-032-signed
-      - name: Independently verify both signed bundles and exercise installed KMusic
-        run: |
-          set -euo pipefail
-          /usr/bin/python3 -I tools/kmusic032/release.py verify
-          curl -fsSL --proto '=https' --retry 2 --max-time 90 --max-filesize 2243560 \
-            https://github.com/NextKde/NkMusic/releases/download/v0.3.0/org.nextkde.KMusic-0.3.0-x86_64.flatpak -o "$RUNNER_TEMP/old.flatpak"
-          echo "704e664686bea0b8a1a20146a397108e59ad51fd7a0bd7d8166cf11c33246f16  $RUNNER_TEMP/old.flatpak" | sha256sum -c -
-          dbus-run-session -- xvfb-run -a -s '-screen 0 1440x960x24' bash tools/kmusic032/install.sh
+          path: ${{ runner.temp }}/kmusic-033-signed
+      - name: Independently verify both signed bundles and the combined manifest
+        run: /usr/bin/python3 -I tools/kmusic033/release.py verify
+      - name: Probe the distribution sandbox and runtime without network access
+        run: dbus-run-session -- bash tools/kmusic033/install.sh runtime
+      - name: Deploy with the explicit publisher key and verify the installed commit
+        run: dbus-run-session -- bash tools/kmusic033/install.sh install
+      - name: Launch signed KMusic with the distribution sandbox in Xvfb
+        run: dbus-run-session -- xvfb-run -a -s '-screen 0 1440x960x24' bash tools/kmusic033/install.sh launch
+      - name: Check removal, clean reinstall, signature and retained data
+        run: dbus-run-session -- bash tools/kmusic033/install.sh reinstall

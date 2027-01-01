@@ -32,6 +32,23 @@ class Guards(unittest.TestCase):
             with self.assertRaises(ValueError):
                 accept(bad, set())
 
+    def test_original_main_run(self):
+        repo = {"id": fetch["REPO"], "full_name": "NextKde/NkMusic"}
+        data = dict(id=fetch["RUN"], workflow_id=435441323, head_sha=fetch["REVISION"],
+                    head_branch="main", path=".github/workflows/flatpak.yml", event="push",
+                    status="completed", conclusion="success", run_attempt=1,
+                    repository=repo, head_repository=repo)
+        check = fetch["check_run"]
+        check(data)
+        for key, bad in (("id", 52742102598), ("head_sha", "0" * 40), ("head_branch", "other"),
+                         ("event", "pull_request"), ("run_attempt", 2), ("conclusion", "cancelled"),
+                         ("workflow_id", 1), ("path", ".github/workflows/other.yml")):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                check({**data, key: bad})
+        for key in ("repository", "head_repository"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                check({**data, key: {**repo, "id": 1}})
+
     def test_identity(self):
         pin = verify["policy"]()["x86_64"]["ostree"]
         run = dict(id=fetch["RUN"], head_sha=fetch["REVISION"], head_branch="main",

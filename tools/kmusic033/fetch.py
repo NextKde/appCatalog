@@ -9,8 +9,8 @@ from urllib.parse import urlsplit
 
 LOCK = json.loads(Path(__file__).with_name("lock.json").read_bytes())
 API = "https://api.github.com/repos/NextKde/NkMusic/actions/"
-RUN = 52742102598
-REVISION = "b31792308f6c6bdd5dae9585bd0acd04a7989d80"
+RUN = 53111932174
+REVISION = "39dcd78f155dceba5ad09d1385abfd1a78bad9e7"
 REPO = 1427086772
 
 
@@ -75,7 +75,7 @@ def fetch(path, token, limit, archive=False):
 def main():
     require(sys.argv[1:] in ([], ["bundles"]), "Unexpected mode")
     token = os.environ.pop("GH_TOKEN")
-    root = Path(os.environ["RUNNER_TEMP"]) / "kmusic-032-input"
+    root = Path(os.environ["RUNNER_TEMP"]) / "kmusic-033-input"
     root.mkdir(mode=0o700)
     check_run(json.loads(fetch(f"runs/{RUN}", token, 1024 * 1024)))
     print(f"Verified NextKde/NkMusic push on main, {REVISION}, run {RUN} attempt 1", flush=True)
