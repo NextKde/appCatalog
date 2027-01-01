@@ -18,4 +18,4 @@ umask 077
 ulimit -c 0
 sudo -n unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
   env -i "RUNNER_TEMP=$RUNNER_TEMP" "HOME=$RUNNER_TEMP" PATH=/usr/bin:/bin LANG=C.UTF-8 \
-  /usr/bin/python3 -I tools/kmusic032/release.py "$1"
+  /usr/bin/python3 -I tools/kmusic033/release.py "$1"

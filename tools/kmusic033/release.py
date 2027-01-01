@@ -21,15 +21,15 @@ from gi.repository import Flatpak, Gio, GLib, OSTree
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMP = Path(os.environ["RUNNER_TEMP"]).resolve()
-INPUT = TEMP / "kmusic-032-input"
-WORK = TEMP / "kmusic-032-work"
-FINAL = TEMP / "kmusic-032-signed"
+INPUT = TEMP / "kmusic-033-input"
+WORK = TEMP / "kmusic-033-work"
+FINAL = TEMP / "kmusic-033-signed"
 KEY = ROOT / "catalog-public.gpg"
 PRIMARY = "3751DC833ED4BC7E797A9766ADF7411B531A56B4"
 APP = "org.nextkde.KMusic"
 ARCHES = ("x86_64", "aarch64")
-VERSION = "0.3.2"
-REVISION = "b31792308f6c6bdd5dae9585bd0acd04a7989d80"
+VERSION = "0.3.3"
+REVISION = "39dcd78f155dceba5ad09d1385abfd1a78bad9e7"
 MANIFEST = "flatpak-release.json"
 HEADER = dict(schemaVersion=2, appId=APP, version=VERSION, revision=REVISION)
 
@@ -51,13 +51,13 @@ def read(path, limit=512 * 1024):
 
 def policy():
     raw = read(Path(__file__).with_name("lock.json"))
-    check(digest(raw) == "689620f1882fa9e462977d540468702d1b0be16535e84063268f3aa40484e5ed",
+    check(digest(raw) == "8e6ed896578ed4afac790b5b4e0679f969514eb3380d58c678b2d83095355ab2",
           "Release authorization changed")
     lock = json.loads(raw)
     entry = json.loads(read(ROOT / "apps" / f"{APP}.json"))
     check(entry["appId"] == APP and entry["status"] == "active" and entry["format"] == "flatpak"
           and entry["repository"] == lock["repository"] == "NextKde/NkMusic"
-          and entry["manifest"] == MANIFEST and entry["release"]["version"] == "0.3.0",
+          and entry["manifest"] == MANIFEST and entry["release"]["version"] == "0.3.2",
           "Unexpected catalog baseline")
     check(lock["appId"] == APP and lock["version"] == VERSION and lock["revision"] == REVISION
           and set(lock["architectures"]) == set(ARCHES), "Unexpected source")
@@ -239,19 +239,21 @@ def serialize(value):
 
 
 def verify_previous():
-    # Test the signature attachment path without signing: reuse ONLY v0.3.0's
+    # Test the signature attachment path without signing: reuse ONLY v0.3.2's
     # public signature over its original immutable commit, in a temporary repo.
     original = ROOT / "releases" / f"{APP}.flatpak-release.json"
     publisher_signature(original)
     plan = json.loads(read(original))
-    old = plan["bundles"]["x86_64"]
+    arch = os.uname().machine
+    check(arch in ARCHES, "Unexpected test architecture")
+    old = plan["bundles"][arch]
     bundle = TEMP / "old.flatpak"
-    check(plan["version"] == "0.3.0" and digest(read(bundle, 8 * 1024**2)) == old["sha256"],
+    check(plan["version"] == "0.3.2" and digest(read(bundle, 8 * 1024**2)) == old["sha256"],
           "Wrong compatibility fixture")
     with tempfile.TemporaryDirectory(dir=TEMP) as tmp:
         dest = Path(tmp) / "verify"
         import_bundle(bundle, dest)
-        check_repo(dest, "x86_64", old)
+        check_repo(dest, arch, old)
         repo = open_repo(dest)
         commit = old["commit"]
         signed_commit(repo, commit)
@@ -265,12 +267,12 @@ def verify_previous():
         publisher_signature(raw)
         Path(str(raw) + ".sig").unlink()
         roundtrip = Path(tmp) / "roundtrip.flatpak"
-        run("flatpak", "build-bundle", "--arch=x86_64", dest, roundtrip, APP, "stable")
+        run("flatpak", "build-bundle", "--arch=" + arch, dest, roundtrip, APP, "stable")
         target = Path(tmp) / "roundtrip"
         import_bundle(roundtrip, target)
-        check_repo(target, "x86_64", old)
+        check_repo(target, arch, old)
         signed_commit(open_repo(target), commit)
-        print("Public 0.3.0 signature survived attachment, export and re-import", flush=True)
+        print("Public 0.3.2 signature survived attachment, export and re-import", flush=True)
 
 
 def offline():
@@ -323,8 +325,11 @@ def sign(pins):
 
 def installed(pins, expected):
     arch = os.uname().machine
-    old = "bd3f71a43c9b541531131bdadbfd17c267b080727013bcce1d585df0a4ca427a"
-    check(expected == pins[arch]["commit"] or (arch == "x86_64" and expected == old),
+    old = {
+        "x86_64": "7eb603fcae03d3a613732c4452b20906b62d432ab387b3ba674e582680a9dec2",
+        "aarch64": "f9f886b94af88b311b2aae7eb5ffcce08b578f3d49cde098d3f1ad7044bb9070",
+    }
+    check(arch in ARCHES and expected in (pins[arch]["commit"], old[arch]),
           "Unknown installation")
     user = Flatpak.Installation.new_user()
     ref = user.get_installed_ref(Flatpak.RefKind.APP, APP, arch, "stable", None)
