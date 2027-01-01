@@ -29,7 +29,7 @@ PRIMARY = "3751DC833ED4BC7E797A9766ADF7411B531A56B4"
 APP = "org.nextkde.KMusic"
 ARCHES = ("x86_64", "aarch64")
 VERSION = "0.3.3"
-REVISION = "39dcd78f155dceba5ad09d1385abfd1a78bad9e7"
+REVISION = "35f9f7f94ecc527bed03910489f00fd91d1bba0d"
 MANIFEST = "flatpak-release.json"
 HEADER = dict(schemaVersion=2, appId=APP, version=VERSION, revision=REVISION)
 
@@ -51,7 +51,7 @@ def read(path, limit=512 * 1024):
 
 def policy():
     raw = read(Path(__file__).with_name("lock.json"))
-    check(digest(raw) == "8e6ed896578ed4afac790b5b4e0679f969514eb3380d58c678b2d83095355ab2",
+    check(digest(raw) == "32c8a3eaedfbc8a8518afdb4f258e0e4222e4f762e45b06e0b1495a89690f5a5",
           "Release authorization changed")
     lock = json.loads(raw)
     entry = json.loads(read(ROOT / "apps" / f"{APP}.json"))

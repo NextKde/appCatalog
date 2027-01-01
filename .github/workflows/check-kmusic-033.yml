@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   verify:
-    if: github.repository == 'NextKde/appCatalog' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/kmusic-033-provenance'
+    if: github.repository == 'NextKde/appCatalog' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/kmusic-033-ambient-provenance'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

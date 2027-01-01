@@ -7,7 +7,7 @@ test "$GITHUB_REF" = refs/heads/main
 test "$GITHUB_RUN_ATTEMPT" = 1
 test "$(git ls-remote --refs origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
 refs=$(git ls-remote --refs https://github.com/NextKde/NkMusic.git refs/heads/main refs/tags/v0.3.3)
-test "$refs" = $'39dcd78f155dceba5ad09d1385abfd1a78bad9e7\trefs/heads/main'
+test "$refs" = $'35f9f7f94ecc527bed03910489f00fd91d1bba0d\trefs/heads/main'
 api="repos/$GITHUB_REPOSITORY/actions"
 runs=$(gh api --paginate "$api/workflows/sign-kmusic-033.yml/runs?per_page=100" --jq '.workflow_runs[].id')
 grep -Fxq "$GITHUB_RUN_ID" <<< "$runs"

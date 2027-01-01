@@ -1,51 +1,51 @@
 {
   "appId": "org.nextkde.KMusic",
   "version": "0.3.3",
-  "revision": "39dcd78f155dceba5ad09d1385abfd1a78bad9e7",
+  "revision": "35f9f7f94ecc527bed03910489f00fd91d1bba0d",
   "repository": "NextKde/NkMusic",
   "repositoryId": 1427086772,
-  "run": 53111932174,
+  "run": 53143715433,
   "workflow": 435441323,
   "fingerprint": "3751DC833ED4BC7E797A9766ADF7411B531A56B4",
   "architectures": {
     "x86_64": {
-      "commit": "2f688a73829680e2857d3c86fdf4a9ad383a3dc3d7a2e28b9aa5badf8b64ce73",
+      "commit": "da76f549353db1e265bec7e3cccb05dd564439d914cf6e9f1ea6095f521e8299",
       "metadataSha256": "69bc66382981d62f5d71bc661571766838b124edaff7bc0150461605acbbb9f3",
-      "manifestSha256": "6a4f4e32880380d5f29e71add0493cfb72e3fa5f916470b83107fa1c2953fc9a",
-      "testBundleSha256": "93547b2507725f0a63e52e7318aa91d62c623fa277f9db0cf724678daf25b36b",
-      "tarSha256": "b19bbdaa2dbfd38f35c4648a56d955eb2007244c6e3a4a9e695959502bf05ce6",
-      "installedSize": 10229786,
+      "manifestSha256": "d316a754b6e2087fca908b5973c53fb959f0a0e7e7fa5ba78167ad6687d79616",
+      "testBundleSha256": "6ca6f83772f7180c6080e2e181ff8431fd108c7585b5aba9a314d1ce22343d51",
+      "tarSha256": "4b4f1852dd89b389ecfc13651879eadb1717c40f3552905d05b0e46affb0d970",
+      "installedSize": 10254362,
       "ostree": {
-        "id": 18390916857,
+        "id": 18403082695,
         "name": "kmusic-ostree-x86_64",
-        "size": 52769275,
-        "sha256": "01770191b95672a47ce8228dbf74a58d99f4c5734d38743317b06e23b5b29500"
+        "size": 52818023,
+        "sha256": "9b9b06e048c942e0a49665a60c11b40a7788bacb6d943e3759b0738a50df4650"
       },
       "flatpak": {
-        "id": 18390708952,
+        "id": 18403666301,
         "name": "kmusic-flatpak-x86_64",
-        "size": 2287061,
-        "sha256": "1686c93307fc6e7f69b6035ed2b12f4aa5dfba60cd692fbab17f760048a1ecd0"
+        "size": 2291602,
+        "sha256": "69e8200a576a2459c48a55f11c4f7a213b43e695fb90356f5753f274e9812e2b"
       }
     },
     "aarch64": {
-      "commit": "ea83394638c0b3aee6f25dd40c7b8fc9089e296e6b988c9bb7de9e3d8a09db5f",
+      "commit": "9e6990ad2417e3692f29acf362dc040284ce520186d6764c6403496102fa6c0e",
       "metadataSha256": "4dfc6b06f81cad6bf643758a648f221f1a57c4c6b745e39cc8583525ffab0e91",
-      "manifestSha256": "edaefd92fd697abbcc440e81881921dbf70f6c9b66198cf43b4191a99fd5ef8e",
-      "testBundleSha256": "8fe4f013281f5a05c3309886c8b8f7abe671066e432e167fbf1f4932707e2737",
-      "tarSha256": "e78a363c326c2490aae8ffec79feac04e10c32c6407cd8788e17e2eb2bacbf13",
+      "manifestSha256": "76fe7535be4bbfc0b51b6d4f54e093967fdd80bc19c05a3fa3fce787a0676dd0",
+      "testBundleSha256": "b1b28a39e2de137f9d1630160e3d3e3e1730037ca4df705fcaeee37fbd718a94",
+      "tarSha256": "b426ea2477f6de066098630cdb0bd01dabbed6ff25f2a0e3c32f754c172a34a2",
       "installedSize": 10309748,
       "ostree": {
-        "id": 18391350986,
+        "id": 18402204798,
         "name": "kmusic-ostree-aarch64",
-        "size": 52444744,
-        "sha256": "cd7c47a06f69f7009acb83b3d0bff990fc5b50ebad5b30210eaa7af15784e990"
+        "size": 52488898,
+        "sha256": "8edc437e9cada348ad90c21299c96b7d12c88adf6d7582114222a0ef7a97fe8a"
       },
       "flatpak": {
-        "id": 18391061355,
+        "id": 18402864147,
         "name": "kmusic-flatpak-aarch64",
-        "size": 2170477,
-        "sha256": "7b970b250dbed814dfd590d50089f31443fa1371c80a153d4168c9e492d7cc18"
+        "size": 2175520,
+        "sha256": "30fcf0910495af4aa5097ffb842897dcab593cdd38fa11cc20598da4fa768edf"
       }
     }
   }
