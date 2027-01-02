@@ -1,32 +1,32 @@
 {
   "schemaVersion": 2,
   "appId": "org.nextkde.KMusic",
-  "version": "0.3.3",
-  "revision": "35f9f7f94ecc527bed03910489f00fd91d1bba0d",
+  "version": "0.3.4",
+  "revision": "97d684fdb0f177e5f727c2f10736d53e767c50dd",
   "bundles": {
     "x86_64": {
-      "asset": "org.nextkde.KMusic-0.3.3-x86_64.flatpak",
+      "asset": "org.nextkde.KMusic-0.3.4-x86_64.flatpak",
       "ref": "app/org.nextkde.KMusic/x86_64/stable",
-      "commit": "da76f549353db1e265bec7e3cccb05dd564439d914cf6e9f1ea6095f521e8299",
-      "sha256": "59e824212a95ff06f70e5fd0670d351205a456dfa7aa6a6ce1dddd1cb9e87174",
-      "size": 2290688,
-      "metadata": "W0FwcGxpY2F0aW9uXQpuYW1lPW9yZy5uZXh0a2RlLktNdXNpYwpydW50aW1lPW9yZy5rZGUuUGxhdGZvcm0veDg2XzY0LzYuMTEKc2RrPW9yZy5rZGUuU2RrL3g4Nl82NC82LjExCmNvbW1hbmQ9a211c2ljCgpbQ29udGV4dF0Kc2hhcmVkPW5ldHdvcms7aXBjOwpzb2NrZXRzPXgxMTt3YXlsYW5kO3B1bHNlYXVkaW87ZmFsbGJhY2steDExOwpkZXZpY2VzPWRyaTsKZmlsZXN5c3RlbXM9eGRnLW11c2ljOnJvO3hkZy1jb25maWcva2RlZ2xvYmFsczpybzsKCltTZXNzaW9uIEJ1cyBQb2xpY3ldCmNvbS5jYW5vbmljYWwuQXBwTWVudS5SZWdpc3RyYXI9dGFsawpvcmcua2RlLmtjb25maWcubm90aWZ5PXRhbGsKb3JnLmtkZS5LR2xvYmFsU2V0dGluZ3M9dGFsawpvcmcua2RlLlN0YXR1c05vdGlmaWVyV2F0Y2hlcj10YWxrCm9yZy5mcmVlZGVza3RvcC5zZWNyZXRzPXRhbGsKb3JnLm1wcmlzLk1lZGlhUGxheWVyMi5rbXVzaWM9b3duCgpbRW52aXJvbm1lbnRdClFNTF9JTVBPUlRfUEFUSD0vYXBwL2xpYi9xdDYvcW1sOi9hcHAvbGliL3FtbApRVF9RUEFfUExBVEZPUk1USEVNRT14ZGdkZXNrdG9wcG9ydGFsCgpbRXh0ZW5zaW9uIG9yZy5uZXh0a2RlLktNdXNpYy5EZWJ1Z10KZGlyZWN0b3J5PWxpYi9kZWJ1ZwphdXRvZGVsZXRlPXRydWUKbm8tYXV0b2Rvd25sb2FkPXRydWUKCltCdWlsZF0KYnVpbHQtZXh0ZW5zaW9ucz1vcmcubmV4dGtkZS5LTXVzaWMuRGVidWc7",
-      "metadataSha256": "69bc66382981d62f5d71bc661571766838b124edaff7bc0150461605acbbb9f3",
-      "installedSize": 10254362,
+      "commit": "ef24d961c6ec002fdb5309749003b966568b31273fea648986376a35d301c756",
+      "sha256": "091d91656e2a00e1cbcf80b1ff45c11d5ebf280ebb65a41cf05a7b42a016d832",
+      "size": 2299752,
+      "metadata": "W0FwcGxpY2F0aW9uXQpuYW1lPW9yZy5uZXh0a2RlLktNdXNpYwpydW50aW1lPW9yZy5rZGUuUGxhdGZvcm0veDg2XzY0LzYuMTEKc2RrPW9yZy5rZGUuU2RrL3g4Nl82NC82LjExCmNvbW1hbmQ9a211c2ljCgpbQ29udGV4dF0Kc2hhcmVkPW5ldHdvcms7aXBjOwpzb2NrZXRzPXgxMTt3YXlsYW5kO3B1bHNlYXVkaW87ZmFsbGJhY2steDExOwpkZXZpY2VzPWRyaTsKZmlsZXN5c3RlbXM9eGRnLW11c2ljOnJvO3hkZy1jb25maWcva2RlZ2xvYmFsczpybzsKCltTZXNzaW9uIEJ1cyBQb2xpY3ldCmNvbS5jYW5vbmljYWwuQXBwTWVudS5SZWdpc3RyYXI9dGFsawpvcmcua2RlLmtjb25maWcubm90aWZ5PXRhbGsKb3JnLmtkZS5LR2xvYmFsU2V0dGluZ3M9dGFsawpvcmcua2RlLlN0YXR1c05vdGlmaWVyV2F0Y2hlcj10YWxrCm9yZy5mcmVlZGVza3RvcC5zZWNyZXRzPXRhbGsKb3JnLm5leHRrZGUuV2FsbHBhcGVyUGFsZXR0ZTE9dGFsawpvcmcubXByaXMuTWVkaWFQbGF5ZXIyLmttdXNpYz1vd24KCltFbnZpcm9ubWVudF0KUU1MX0lNUE9SVF9QQVRIPS9hcHAvbGliL3F0Ni9xbWw6L2FwcC9saWIvcW1sClFUX1FQQV9QTEFURk9STVRIRU1FPXhkZ2Rlc2t0b3Bwb3J0YWwKCltFeHRlbnNpb24gb3JnLm5leHRrZGUuS011c2ljLkRlYnVnXQpkaXJlY3Rvcnk9bGliL2RlYnVnCmF1dG9kZWxldGU9dHJ1ZQpuby1hdXRvZG93bmxvYWQ9dHJ1ZQoKW0J1aWxkXQpidWlsdC1leHRlbnNpb25zPW9yZy5uZXh0a2RlLktNdXNpYy5EZWJ1Zzs=",
+      "metadataSha256": "8997561824f91a6cbeea65992aa1d347179ffb931dcbef4db5399263d619b1f4",
+      "installedSize": 10304110,
       "runtime": {
         "ref": "runtime/org.kde.Platform/x86_64/6.11"
       },
       "requiredExtensions": []
     },
     "aarch64": {
-      "asset": "org.nextkde.KMusic-0.3.3-aarch64.flatpak",
+      "asset": "org.nextkde.KMusic-0.3.4-aarch64.flatpak",
       "ref": "app/org.nextkde.KMusic/aarch64/stable",
-      "commit": "9e6990ad2417e3692f29acf362dc040284ce520186d6764c6403496102fa6c0e",
-      "sha256": "cb6bd0f8bea69dd65f61acdd23c3e5077d990df9f68f4c316ed43c274f89745d",
-      "size": 2174656,
-      "metadata": "W0FwcGxpY2F0aW9uXQpuYW1lPW9yZy5uZXh0a2RlLktNdXNpYwpydW50aW1lPW9yZy5rZGUuUGxhdGZvcm0vYWFyY2g2NC82LjExCnNkaz1vcmcua2RlLlNkay9hYXJjaDY0LzYuMTEKY29tbWFuZD1rbXVzaWMKCltDb250ZXh0XQpzaGFyZWQ9bmV0d29yaztpcGM7CnNvY2tldHM9eDExO3dheWxhbmQ7cHVsc2VhdWRpbztmYWxsYmFjay14MTE7CmRldmljZXM9ZHJpOwpmaWxlc3lzdGVtcz14ZGctbXVzaWM6cm87eGRnLWNvbmZpZy9rZGVnbG9iYWxzOnJvOwoKW1Nlc3Npb24gQnVzIFBvbGljeV0KY29tLmNhbm9uaWNhbC5BcHBNZW51LlJlZ2lzdHJhcj10YWxrCm9yZy5rZGUua2NvbmZpZy5ub3RpZnk9dGFsawpvcmcua2RlLktHbG9iYWxTZXR0aW5ncz10YWxrCm9yZy5rZGUuU3RhdHVzTm90aWZpZXJXYXRjaGVyPXRhbGsKb3JnLmZyZWVkZXNrdG9wLnNlY3JldHM9dGFsawpvcmcubXByaXMuTWVkaWFQbGF5ZXIyLmttdXNpYz1vd24KCltFbnZpcm9ubWVudF0KUU1MX0lNUE9SVF9QQVRIPS9hcHAvbGliL3F0Ni9xbWw6L2FwcC9saWIvcW1sClFUX1FQQV9QTEFURk9STVRIRU1FPXhkZ2Rlc2t0b3Bwb3J0YWwKCltFeHRlbnNpb24gb3JnLm5leHRrZGUuS011c2ljLkRlYnVnXQpkaXJlY3Rvcnk9bGliL2RlYnVnCmF1dG9kZWxldGU9dHJ1ZQpuby1hdXRvZG93bmxvYWQ9dHJ1ZQoKW0J1aWxkXQpidWlsdC1leHRlbnNpb25zPW9yZy5uZXh0a2RlLktNdXNpYy5EZWJ1Zzs=",
-      "metadataSha256": "4dfc6b06f81cad6bf643758a648f221f1a57c4c6b745e39cc8583525ffab0e91",
-      "installedSize": 10309748,
+      "commit": "9ed76aeb43cf3f0d5858f15d470907666b1fc8e96e6b0e3cf8ae0b39a437c198",
+      "sha256": "3697c569acd58b942ab632cdf59306883cbd094d7d6c2e12432730932685a9ce",
+      "size": 2183968,
+      "metadata": "W0FwcGxpY2F0aW9uXQpuYW1lPW9yZy5uZXh0a2RlLktNdXNpYwpydW50aW1lPW9yZy5rZGUuUGxhdGZvcm0vYWFyY2g2NC82LjExCnNkaz1vcmcua2RlLlNkay9hYXJjaDY0LzYuMTEKY29tbWFuZD1rbXVzaWMKCltDb250ZXh0XQpzaGFyZWQ9bmV0d29yaztpcGM7CnNvY2tldHM9eDExO3dheWxhbmQ7cHVsc2VhdWRpbztmYWxsYmFjay14MTE7CmRldmljZXM9ZHJpOwpmaWxlc3lzdGVtcz14ZGctbXVzaWM6cm87eGRnLWNvbmZpZy9rZGVnbG9iYWxzOnJvOwoKW1Nlc3Npb24gQnVzIFBvbGljeV0KY29tLmNhbm9uaWNhbC5BcHBNZW51LlJlZ2lzdHJhcj10YWxrCm9yZy5rZGUua2NvbmZpZy5ub3RpZnk9dGFsawpvcmcua2RlLktHbG9iYWxTZXR0aW5ncz10YWxrCm9yZy5rZGUuU3RhdHVzTm90aWZpZXJXYXRjaGVyPXRhbGsKb3JnLmZyZWVkZXNrdG9wLnNlY3JldHM9dGFsawpvcmcubmV4dGtkZS5XYWxscGFwZXJQYWxldHRlMT10YWxrCm9yZy5tcHJpcy5NZWRpYVBsYXllcjIua211c2ljPW93bgoKW0Vudmlyb25tZW50XQpRTUxfSU1QT1JUX1BBVEg9L2FwcC9saWIvcXQ2L3FtbDovYXBwL2xpYi9xbWwKUVRfUVBBX1BMQVRGT1JNVEhFTUU9eGRnZGVza3RvcHBvcnRhbAoKW0V4dGVuc2lvbiBvcmcubmV4dGtkZS5LTXVzaWMuRGVidWddCmRpcmVjdG9yeT1saWIvZGVidWcKYXV0b2RlbGV0ZT10cnVlCm5vLWF1dG9kb3dubG9hZD10cnVlCgpbQnVpbGRdCmJ1aWx0LWV4dGVuc2lvbnM9b3JnLm5leHRrZGUuS011c2ljLkRlYnVnOw==",
+      "metadataSha256": "2e5a1667771aecb1bdf208ea5a8c3455f48267d95c8fc1cfd2e34a83546b5010",
+      "installedSize": 10375816,
       "runtime": {
         "ref": "runtime/org.kde.Platform/aarch64/6.11"
       },
