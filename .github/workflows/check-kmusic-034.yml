@@ -1,17 +1,17 @@
-name: Check KMusic 0.3.3 provenance
+name: Check KMusic 0.3.4 provenance
 on:
   pull_request:
     branches: [main]
     paths:
-      - .github/workflows/check-kmusic-033.yml
-      - .github/workflows/sign-kmusic-033.yml
-      - tools/kmusic033/**
+      - .github/workflows/check-kmusic-034.yml
+      - .github/workflows/sign-kmusic-034.yml
+      - tools/kmusic034/**
 permissions:
   contents: read
   actions: read
 jobs:
   verify:
-    if: github.repository == 'NextKde/appCatalog' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/kmusic-033-ambient-provenance'
+    if: github.repository == 'NextKde/appCatalog' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/kmusic-034-palette-provenance'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -21,17 +21,17 @@ jobs:
       - name: Verify exact upstream run and read its four immutable artifacts
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -I tools/kmusic033/fetch.py
+        run: python3 -I tools/kmusic034/fetch.py
       - name: Install distribution verification tools
         run: |
           sudo apt-get -o Acquire::Retries=2 update
           sudo apt-get install -y --no-install-recommends flatpak ostree python3-gi gir1.2-ostree-1.0 gir1.2-flatpak-1.0 gnupg
       - name: Check archive safety, manifests, OSTree and publisher verification without secrets
         run: |
-          /usr/bin/python3 -I tools/kmusic033/test.py
-          /usr/bin/python3 -I tools/kmusic033/release.py preflight
-          bash tools/kmusic033/previous.sh
-          bash tools/kmusic033/offline.sh offline-test < /dev/null
+          /usr/bin/python3 -I tools/kmusic034/test.py
+          /usr/bin/python3 -I tools/kmusic034/release.py preflight
+          bash tools/kmusic034/previous.sh
+          bash tools/kmusic034/offline.sh offline-test < /dev/null
   client:
     needs: verify
     strategy:
@@ -47,12 +47,12 @@ jobs:
         with:
           persist-credentials: false
       - name: Build and probe a signed-bundle capable client in a disposable prefix
-        run: bash tools/kmusic033/client.sh
+        run: bash tools/kmusic034/client.sh
       - name: Probe the distribution sandbox and runtime without network access
-        run: dbus-run-session -- bash tools/kmusic033/install.sh runtime
+        run: dbus-run-session -- bash tools/kmusic034/install.sh runtime
       - name: Deploy with the explicit publisher key and verify the installed commit
-        run: dbus-run-session -- bash tools/kmusic033/install.sh install baseline
+        run: dbus-run-session -- bash tools/kmusic034/install.sh install baseline
       - name: Launch signed KMusic with the distribution sandbox in Xvfb
-        run: dbus-run-session -- xvfb-run -a -s '-screen 0 1440x960x24' bash tools/kmusic033/install.sh launch baseline
+        run: dbus-run-session -- xvfb-run -a -s '-screen 0 1440x960x24' bash tools/kmusic034/install.sh launch baseline
       - name: Check removal, clean reinstall, signature and retained data
-        run: dbus-run-session -- bash tools/kmusic033/install.sh reinstall baseline
+        run: dbus-run-session -- bash tools/kmusic034/install.sh reinstall baseline

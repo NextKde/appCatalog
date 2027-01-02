@@ -6,10 +6,10 @@ test "$GITHUB_EVENT_NAME" = workflow_dispatch
 test "$GITHUB_REF" = refs/heads/main
 test "$GITHUB_RUN_ATTEMPT" = 1
 test "$(git ls-remote --refs origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-refs=$(git ls-remote --refs https://github.com/NextKde/NkMusic.git refs/heads/main refs/tags/v0.3.3)
-test "$refs" = $'35f9f7f94ecc527bed03910489f00fd91d1bba0d\trefs/heads/main'
+refs=$(git ls-remote --refs https://github.com/NextKde/NkMusic.git refs/heads/main refs/tags/v0.3.4)
+test "$refs" = $'97d684fdb0f177e5f727c2f10736d53e767c50dd\trefs/heads/main'
 api="repos/$GITHUB_REPOSITORY/actions"
-runs=$(gh api --paginate "$api/workflows/sign-kmusic-033.yml/runs?per_page=100" --jq '.workflow_runs[].id')
+runs=$(gh api --paginate "$api/workflows/sign-kmusic-034.yml/runs?per_page=100" --jq '.workflow_runs[].id')
 grep -Fxq "$GITHUB_RUN_ID" <<< "$runs"
 for id in $runs; do
     [[ "$id" =~ ^[0-9]+$ ]]

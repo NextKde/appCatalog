@@ -1,0 +1,52 @@
+{
+  "appId": "org.nextkde.KMusic",
+  "version": "0.3.4",
+  "revision": "97d684fdb0f177e5f727c2f10736d53e767c50dd",
+  "repository": "NextKde/NkMusic",
+  "repositoryId": 1427086772,
+  "run": 53245372804,
+  "workflow": 435441323,
+  "fingerprint": "3751DC833ED4BC7E797A9766ADF7411B531A56B4",
+  "architectures": {
+    "x86_64": {
+      "ostree": {
+        "id": 18445265247,
+        "name": "kmusic-ostree-x86_64",
+        "size": 53112993,
+        "sha256": "876dd8568a7834e2576c05a29c42c0e1add8828ec238459ccd219fa93a5e5841"
+      },
+      "tarSha256": "6e4ef790403a48571d99f9c8269fc2fb5fca2b5d495dae3cc4ec54cb5bb57deb",
+      "flatpak": {
+        "id": 18444766067,
+        "name": "kmusic-flatpak-x86_64",
+        "size": 2300623,
+        "sha256": "419ef51d168d53aeb11254edf366c0febd08fc4970658190bae4a7ca1bcb63b0"
+      },
+      "testBundleSha256": "eefe08dc628c2d7cf47212a6a8405ba01373ea35772680fbbec7e8b765a2c581",
+      "installedSize": 10304110,
+      "manifestSha256": "990b6066bac48fd3afd33b1c5fa25558b0ad02f678e9c4cf8461e0b218110978",
+      "metadataSha256": "8997561824f91a6cbeea65992aa1d347179ffb931dcbef4db5399263d619b1f4",
+      "commit": "ef24d961c6ec002fdb5309749003b966568b31273fea648986376a35d301c756"
+    },
+    "aarch64": {
+      "ostree": {
+        "id": 18444288855,
+        "name": "kmusic-ostree-aarch64",
+        "size": 52800282,
+        "sha256": "991f74f81085742caf39391f278009797c9bb56d493e1c4b3defa3136d56f312"
+      },
+      "tarSha256": "2957be97a6a180e8ee787889e9f8c2d5bb6dce4f56ce35e5c7d5d048bbed7cdb",
+      "flatpak": {
+        "id": 18444517073,
+        "name": "kmusic-flatpak-aarch64",
+        "size": 2184802,
+        "sha256": "286d51d9a64c42bde98484025a0174d0c4aabd4f92b3423f29d7aedb5911356d"
+      },
+      "testBundleSha256": "a5dd8636b40d97e3681c78cdb9f9a61b89e949463db23742a2c6a53a26ab9a27",
+      "installedSize": 10375816,
+      "manifestSha256": "d20657dfeb5b7b8b621308b03dcbc2bfa62c82ce7381c16f1d494599d57267dd",
+      "metadataSha256": "2e5a1667771aecb1bdf208ea5a8c3455f48267d95c8fc1cfd2e34a83546b5010",
+      "commit": "9ed76aeb43cf3f0d5858f15d470907666b1fc8e96e6b0e3cf8ae0b39a437c198"
+    }
+  }
+}

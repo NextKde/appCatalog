@@ -6,10 +6,10 @@ test "$(uname -m)" = "$ARCH"
 test -z "${FLATPAK_BWRAP:-}"
 test -z "${LD_LIBRARY_PATH:-}"
 app=org.nextkde.KMusic
-dir="$RUNNER_TEMP/kmusic-033-signed"
+dir="$RUNNER_TEMP/kmusic-034-signed"
 key="$PWD/catalog-public.gpg"
 plan="$dir/flatpak-release.json"
-bundle="$dir/$app-0.3.3-$ARCH.flatpak"
+bundle="$dir/$app-0.3.4-$ARCH.flatpak"
 previous="releases/$app.flatpak-release.json"
 if [[ "${2:-}" == baseline ]]; then
     plan="$previous"
@@ -27,7 +27,7 @@ deploy() {
         --noninteractive --assumeyes --no-deps --bundle --gpg-file="$key" "$path"
     test "$(system_fp info --show-ref "$app")" = "app/$app/$ARCH/stable"
     test "$(system_fp info --show-commit "$app")" = "$commit"
-    /usr/bin/python3 -I tools/kmusic033/release.py installed "$commit"
+    /usr/bin/python3 -I tools/kmusic034/release.py installed "$commit"
     echo "Installed and verified $ARCH $commit $digest"
 }
 case "$1" in
@@ -46,8 +46,8 @@ case "$1" in
     echo "Offline sandbox probe passed on $ARCH"
     ;;
   install)
-    bash tools/kmusic033/previous.sh
-    /usr/bin/python3 -I tools/kmusic033/release.py previous
+    bash tools/kmusic034/previous.sh
+    /usr/bin/python3 -I tools/kmusic034/release.py previous
     deploy "$RUNNER_TEMP/old.flatpak" "$previous"
     mkdir -p "$(dirname "$marker")"
     echo disposable-fixture > "$marker"
