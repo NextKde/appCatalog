@@ -1,5 +1,6 @@
 """One fixed KMusic handoff. This file never executes the application or downloads code."""
 import base64
+import configparser
 import hashlib
 import io
 import json
@@ -21,15 +22,15 @@ from gi.repository import Flatpak, Gio, GLib, OSTree
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMP = Path(os.environ["RUNNER_TEMP"]).resolve()
-INPUT = TEMP / "kmusic-033-input"
-WORK = TEMP / "kmusic-033-work"
-FINAL = TEMP / "kmusic-033-signed"
+INPUT = TEMP / "kmusic-034-input"
+WORK = TEMP / "kmusic-034-work"
+FINAL = TEMP / "kmusic-034-signed"
 KEY = ROOT / "catalog-public.gpg"
 PRIMARY = "3751DC833ED4BC7E797A9766ADF7411B531A56B4"
 APP = "org.nextkde.KMusic"
 ARCHES = ("x86_64", "aarch64")
-VERSION = "0.3.3"
-REVISION = "35f9f7f94ecc527bed03910489f00fd91d1bba0d"
+VERSION = "0.3.4"
+REVISION = "97d684fdb0f177e5f727c2f10736d53e767c50dd"
 MANIFEST = "flatpak-release.json"
 HEADER = dict(schemaVersion=2, appId=APP, version=VERSION, revision=REVISION)
 
@@ -49,15 +50,60 @@ def read(path, limit=512 * 1024):
     return path.read_bytes()
 
 
+# Signed catalog-17 (0.3.3) metadata, prior to granting the single palette name.
+BASE_METADATA = {
+    "x86_64": "69bc66382981d62f5d71bc661571766838b124edaff7bc0150461605acbbb9f3",
+    "aarch64": "4dfc6b06f81cad6bf643758a648f221f1a57c4c6b745e39cc8583525ffab0e91",
+}
+SCOPES = ("Context", "Session Bus Policy", "System Bus Policy", "Environment")
+PALETTE_NAME = "org.nextkde.WallpaperPalette1"
+
+
+def permissions(raw):
+    check(0 < len(raw) <= 65536 and b"\0" not in raw, "Invalid metadata bytes")
+    config = configparser.ConfigParser(interpolation=None, delimiters=("=",), strict=True)
+    config.optionxform = str
+    config.read_string(raw.decode("utf-8"))
+    allowed = {"Application", "Build", "Extension org.nextkde.KMusic.Debug", *SCOPES}
+    check(not config.defaults() and set(config.sections()) <= allowed and "Context" in config,
+          "Unexpected metadata groups")
+    result = {key: dict(config[key]) if key in config else {} for key in SCOPES}
+    for key, value in result["Context"].items():
+        fields = [s for s in value.split(";") if s]
+        check(all("\\" not in s and s.strip() == s and "\n" not in s for s in fields),
+              "Invalid Context permission encoding")
+        result["Context"][key] = sorted(set(fields))
+    return result
+
+
+def previous_metadata(arch):
+    plan = json.loads(read(ROOT / "releases" / f"{APP}.flatpak-release.json"))
+    entry = plan["bundles"][arch]
+    raw = base64.b64decode(entry["metadata"], validate=True)
+    check(plan["appId"] == APP and plan["version"] == "0.3.3"
+          and plan["revision"] == "35f9f7f94ecc527bed03910489f00fd91d1bba0d"
+          and digest(raw) == entry["metadataSha256"] == BASE_METADATA[arch], "Wrong permissions baseline")
+    return raw
+
+
+def verify_permissions(arch, raw, *, previous=False):
+    target = permissions(previous_metadata(arch))
+    check(PALETTE_NAME not in target["Session Bus Policy"], "Unexpected old palette grant")
+    if not previous:
+        target["Session Bus Policy"][PALETTE_NAME] = "talk"
+    check(permissions(raw) == target, "Unapproved effective Flatpak permissions")
+    return target
+
+
 def policy():
     raw = read(Path(__file__).with_name("lock.json"))
-    check(digest(raw) == "32c8a3eaedfbc8a8518afdb4f258e0e4222e4f762e45b06e0b1495a89690f5a5",
+    check(digest(raw) == "8d6bf684aa7a7bb56c5fbb77e6b9873ab8143d974ee853008d5257a1246f523c",
           "Release authorization changed")
     lock = json.loads(raw)
     entry = json.loads(read(ROOT / "apps" / f"{APP}.json"))
     check(entry["appId"] == APP and entry["status"] == "active" and entry["format"] == "flatpak"
           and entry["repository"] == lock["repository"] == "NextKde/NkMusic"
-          and entry["manifest"] == MANIFEST and entry["release"]["version"] == "0.3.2",
+          and entry["manifest"] == MANIFEST and entry["release"]["version"] == "0.3.3",
           "Unexpected catalog baseline")
     check(lock["appId"] == APP and lock["version"] == VERSION and lock["revision"] == REVISION
           and set(lock["architectures"]) == set(ARCHES), "Unexpected source")
@@ -153,6 +199,8 @@ def inspect(path, arch, pin, signed):
           and not bundle.get_origin() and not bundle.get_runtime_repo_url()
           and bundle.get_installed_size() == pin["installedSize"]
           and digest(metadata) == pin["metadataSha256"], "Invalid bundle identity, origin, size or metadata")
+    verify_permissions(arch, metadata)
+    print(arch, "verified metadata against catalog-17, sole new permission", PALETTE_NAME + "=talk", flush=True)
     return dict(asset=asset(arch), ref=ref, commit=pin["commit"], sha256=sha, size=len(blob),
                 metadata=base64.b64encode(metadata).decode(), metadataSha256=digest(metadata),
                 installedSize=bundle.get_installed_size(), runtime={"ref": f"runtime/org.kde.Platform/{arch}/6.11"},
@@ -239,7 +287,7 @@ def serialize(value):
 
 
 def verify_previous():
-    # Test the signature attachment path without signing: reuse ONLY v0.3.2's
+    # Test the signature attachment path without signing: reuse ONLY v0.3.3's
     # public signature over its original immutable commit, in a temporary repo.
     original = ROOT / "releases" / f"{APP}.flatpak-release.json"
     publisher_signature(original)
@@ -248,7 +296,7 @@ def verify_previous():
     check(arch in ARCHES, "Unexpected test architecture")
     old = plan["bundles"][arch]
     bundle = TEMP / "old.flatpak"
-    check(plan["version"] == "0.3.2" and digest(read(bundle, 8 * 1024**2)) == old["sha256"],
+    check(plan["version"] == "0.3.3" and digest(read(bundle, 8 * 1024**2)) == old["sha256"],
           "Wrong compatibility fixture")
     with tempfile.TemporaryDirectory(dir=TEMP) as tmp:
         dest = Path(tmp) / "verify"
@@ -272,7 +320,7 @@ def verify_previous():
         import_bundle(roundtrip, target)
         check_repo(target, arch, old)
         signed_commit(open_repo(target), commit)
-        print("Public 0.3.2 signature survived attachment, export and re-import", flush=True)
+        print("Public 0.3.3 signature survived attachment, export and re-import", flush=True)
 
 
 def offline():
@@ -326,8 +374,8 @@ def sign(pins):
 def installed(pins, expected):
     arch = os.uname().machine
     old = {
-        "x86_64": "7eb603fcae03d3a613732c4452b20906b62d432ab387b3ba674e582680a9dec2",
-        "aarch64": "f9f886b94af88b311b2aae7eb5ffcce08b578f3d49cde098d3f1ad7044bb9070",
+        "x86_64": "da76f549353db1e265bec7e3cccb05dd564439d914cf6e9f1ea6095f521e8299",
+        "aarch64": "9e6990ad2417e3692f29acf362dc040284ce520186d6764c6403496102fa6c0e",
     }
     check(arch in ARCHES and expected in (pins[arch]["commit"], old[arch]),
           "Unknown installation")
@@ -337,6 +385,9 @@ def installed(pins, expected):
     check(ref.get_commit() == expected and remote.get_gpg_verify() and not remote.get_url(),
           "Wrong installed identity, implicit origin or missing signature enforcement")
     signed_commit(open_repo(Path(user.get_path().get_path()) / "repo"), expected)
+    effective = run("/usr/bin/flatpak", "--user", "info", "--show-permissions", APP)
+    verify_permissions(arch, effective, previous=expected == old[arch])
+    print(arch, "verified installed --show-permissions for", expected, flush=True)
 
 
 if __name__ == "__main__":

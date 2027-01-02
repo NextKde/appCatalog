@@ -1,4 +1,5 @@
 """Negative fixtures only. No secret, network or application launch needed."""
+import configparser
 import copy
 from pathlib import Path
 import runpy
@@ -11,6 +12,36 @@ fetch = runpy.run_path(str(HERE / "fetch.py"))
 
 
 class Guards(unittest.TestCase):
+    def test_effective_grants(self):
+        compare = verify["verify_permissions"]
+        for arch in verify["ARCHES"]:
+            old = verify["previous_metadata"](arch)
+            reference = compare(arch, old, previous=True)
+            after = old.replace(b"[Session Bus Policy]\n",
+                                b"[Session Bus Policy]\norg.nextkde.WallpaperPalette1=talk\n")
+            after = after.replace(b"shared=network;ipc;", b"shared=ipc;network;")
+            new = compare(arch, after)
+            new["Session Bus Policy"].pop("org.nextkde.WallpaperPalette1")
+            self.assertEqual(new, reference)
+            for n, raw in enumerate((
+                old,
+                after + b"\n[System Bus Policy]\norg.kde.KWin=talk\n",
+                after.replace(b"=dri;", b"=all;"),
+                after.replace(b"=xdg-music:ro;", b"=host;"),
+                after.replace(b"=x11;", b"=x11;system-bus;"),
+                after.replace(b"=x11;", b"="),
+                after.replace(b"1=talk", b"1=own"),
+                after.replace(b"1=talk", b"1=talk\norg.kde.KWin=talk"),
+                after.replace(b"=ipc;network", b"=ipc;network;foo"),
+                after + b"\n[Extra Data]\nuri=forbidden",
+                after.replace(b"QT_QPA_PLATFORMTHEME=", b"LD_PRELOAD="),
+                after + b"\n[Environment]\nLD_PRELOAD=dummy\n",
+                after + b"\0",
+                after.replace(b"org.nextkde.WallpaperPalette1=", b"org.nextkde.*="),
+            )):
+                with self.subTest(arch=arch, case=n), self.assertRaises((ValueError, configparser.Error)):
+                    compare(arch, raw)
+
     def test_tars(self):
         accept = verify["safe_member"]
         good = tarfile.TarInfo("kmusic-repo/objects/aa/candidate")
